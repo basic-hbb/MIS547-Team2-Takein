@@ -1,78 +1,50 @@
 # Takein Project Scope
 
-## Project Context
+## Project Definition
 
-Takein is a fictional 25-person local food-delivery application. The company receives technical incidents and operational support requests related to its food-delivery platform. These requests may involve recurring application, delivery, account, order, restaurant, payment, or customer-support workflows.
+Takein is a fictional 25-person local food-delivery application. This MIS 547 proof of concept helps Takein identify and prioritize one to three recurring work tasks that it should consider first for AI assistance or limited automation.
 
-The MIS 547 project will build a proof of concept for AI-readiness prioritization that supports human-reviewed technical-incident and support-request triage.
+The system uses two separate components. First, a public-data machine-learning model estimates a task's general automation exposure or AI suitability. Second, fictional Takein business-assessment inputs show how the company could combine that general result with workload, value, readiness, and risk to prioritize practical first-90-day opportunities.
 
 ## Business Problem
 
-A small food-delivery company can receive technical incidents and support requests faster than a limited operations or technical-support team can consistently review, categorize, and prioritize them. Manual triage can be slow and inconsistent, particularly when requests contain similar task descriptions but vary in urgency and potential suitability for AI-assisted handling.
+Takein support and operations staff process recurring digital requests about late deliveries, missing items, account access, payment questions, restaurant-order synchronization, and driver-app problems. The business needs a structured way to decide which internal tasks should be considered first for AI assistance or limited automation.
 
-Takein needs a lightweight system that can analyze a task or support-request description, produce a task-level classification result, and return a priority and recommendation for human review and routing.
+One likely early recommendation is AI-assisted classification and routing of incoming technical incidents or support requests, with human review of low-confidence, sensitive, or unusual cases.
 
-## Proof-of-Concept Objective
+## Public-Data Model
 
-The project will implement a cloud-hosted machine-learning inference service that:
+The planned model uses public O*NET 29.1 task information and Global Automation Atlas U.S. task-level labels. The planned direct identifier-based join uses `task_id`; the planned target is Atlas `exposure_level`. The planned baseline is multiclass logistic regression with TF-IDF task-text features, subject to Manny's reproducible local data-join validation.
 
-1. Trains a baseline multiclass classifier using public O*NET task data joined with Global Automation Atlas U.S. data through `task_id`.
-2. Uses task-text features to predict an Atlas-based `exposure_level`.
-3. Accepts fictional Takein technical-incident or support-request assessments through an API.
-4. Returns a model-informed exposure level, priority score, recommendation, and explanation.
-5. Stores the assessment, model output, priority, recommendation, timestamps, request status, and error records in PostgreSQL.
-6. Provides a documented, testable inference endpoint deployed using DigitalOcean resources.
+The model answers: **Could AI plausibly help with this type of task?**
 
-## Intended Workflow
+## Fictional Takein Prioritization
 
-1. A Takein support or operations user submits a fictional technical incident or support-request description.
-2. The FastAPI service preprocesses the task text using the same approach used during model training.
-3. The API loads the saved model pipeline and predicts an `exposure_level`.
-4. The service maps the model result to a human-readable triage priority and recommendation.
-5. The API returns the result as JSON.
-6. PostgreSQL records the request and response for auditability and later review.
-7. A human reviewer decides how to handle, route, or escalate the request.
+The model output will be combined with team-reviewed, AI-generated fictional Takein assessment inputs: task volume, minutes per task, business importance, data readiness, data sensitivity, exception rate, human-review availability, and integration difficulty.
+
+These fictional inputs do not train the model. They demonstrate how Takein could rank one to three practical first-90-day opportunities.
+
+The prioritization layer answers: **Should this fictional business try this task first?**
 
 ## In Scope
 
-- A documented O*NET 29.1 and Global Automation Atlas U.S. data-join process using `task_id`.
-- Training and evaluation of a simple multiclass baseline model, initially planned as logistic regression with TF-IDF task-text features.
-- A saved model pipeline that can be loaded by the API.
-- A FastAPI endpoint for fictional Takein task, incident, or support-request input.
-- PostgreSQL as the single structured serving database.
-- Database records for fictional assessment inputs, predictions, priority scores, recommendations, timestamps, request status, and errors.
-- DigitalOcean deployment of the working proof of concept.
-- Basic logging, error handling, security controls, and observability evidence.
-- A curl-based endpoint demonstration, README instructions, architecture documentation, repository links, and cloud-cost evaluation.
+- Reproducible O*NET 29.1 and Global Automation Atlas U.S. data-join validation using `task_id`.
+- A simple supervised baseline model that predicts Atlas `exposure_level`.
+- A saved model pipeline loadable by the serving application.
+- Clearly labeled fictional Takein assessment inputs and simple priority logic.
+- A FastAPI endpoint that returns a model result, priority, recommendation, and explanation.
+- PostgreSQL storage for fictional assessment inputs, model output, priority score, recommendation, timestamps, request status, and errors.
+- A minimum DigitalOcean deployment, logs, basic security controls, repository documentation, endpoint demonstration, and cost discussion.
 
 ## Out of Scope
 
-- A consumer-facing food-ordering website or mobile application.
-- Changes to Takein orders, refunds, deliveries, restaurant settings, accounts, or payments.
-- Automated driver dispatch, fraud determinations, refunds, order cancellation, or unreviewed communication with customers.
-- Real Takein customer, employee, order, financial, or operational data.
-- A claim that model output is a final operational decision.
-- A full production-scale retraining platform, continuous deployment pipeline, autoscaling system, or polished graphical user interface.
+- Real Takein customer, employee, order, payment, delivery, or operational data.
+- Predictions of layoffs, employee replacement, guaranteed ROI, actual savings, or actual business outcomes.
+- Autonomous refunds, order changes, driver dispatch, delivery-time calculation, fraud decisions, payment/account changes, or unreviewed customer communication.
+- A polished customer website, mobile app, AI agents, RAG, LLM fine-tuning, deep learning, complex microservices, real-time streaming, Kubernetes, Terraform, full CI/CD, or advanced monitoring unless explicitly required by the course rubric.
 
-## Human Review and Responsible Use
+## Human Review and Disclosure
 
-The model produces a task-level prioritization signal to assist a human reviewer. It does not independently resolve technical incidents, alter food-delivery operations, or make customer-impacting decisions.
+The model produces a general task-level suitability signal, not a final operational decision. A human remains responsible for reviewing every recommendation and deciding whether to pilot, defer, route, or reject an opportunity.
 
-A human reviewer remains responsible for validating the request context, evaluating potential business impact, selecting the appropriate support or operational response, and approving any follow-up action.
-
-## Data Boundary
-
-The raw O*NET and Global Automation Atlas files belong to the offline data-preparation and model-training workflow. They will not be copied in full into the serving database.
-
-PostgreSQL will contain only fictional Takein assessment inputs and application records needed to demonstrate inference, recommendations, statuses, timestamps, and error handling.
-
-## Success Criteria
-
-The proof of concept is successful when the team can demonstrate that:
-
-- The public training-data join is documented and reproducible.
-- A baseline model has been trained, evaluated, and saved as a reusable artifact.
-- A user can submit fictional Takein technical-incident or support-request data to a working API endpoint.
-- The endpoint returns a model-informed result, priority, recommendation, and explanation.
-- PostgreSQL stores the submitted assessment and returned result.
-- The DigitalOcean deployment, architecture, repository documentation, security approach, observability evidence, and estimated cloud costs are documented for the final report.
+> The Takein assessment inputs in this proof of concept are AI-generated fictional scenario assumptions reviewed by the project team. They are not real client data and are not used to train the machine-learning model.
