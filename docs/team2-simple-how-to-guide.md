@@ -1,122 +1,235 @@
-# Team 2: Simple How-To Guide
+# Team 2 Simple How-To Guide
 
-**Goal:** One small end-to-end demonstration, not a perfect model or a large cloud architecture. Takein is fictional. Use public data for the model and fictional, team-reviewed inputs for business prioritization. A person makes the final pilot decision.
+**Proposed revision: September 29, 2026.** Ismail has approved using his existing local contingency pipeline as the **primary model integration path** after reporting that the instructor advised doing so. This changes the active handoff owner, not the fictional Takein scenario, public sources, target label, baseline family or PostgreSQL decision. This guide keeps beginner-level step-by-step instructions and AI prompts. It does not claim that files have been pushed, integrated, trained on DigitalOcean or deployed.
 
-The canonical project decisions are in `docs/project-context.md` and `docs/decision-log.md`. See `docs/team2-current-tasks.md` for the current team assignments after that page is approved and added to GitHub.
+## What we are building
 
-## The whole project in one picture
-
-```text
-O*NET + Atlas U.S. -> trained text-model pipeline
-Fictional task request -> FastAPI -> model result
-Fictional Takein assessment -> separate priority and recommendation
-Result + input -> PostgreSQL
-Instructor -> live DigitalOcean endpoint -> sample JSON response
-```
-
-The model predicts Atlas `exposure_level` for **work-task descriptions**. It does not classify real support tickets, predict layoffs, guarantee savings, or decide by itself which Takein work to automate. Support-request triage is one possible fictional example within the broader ranking exercise.
-
-## Everyone: Share work safely
-
-Work in the shared repository `basic-hbb/MIS547-Team2-Takein`. If you have write access, use your own branch and open a pull request (PR) targeting `main` so the team can review. Aayushi can use `feature/fastapi-postgres`. Do not make a separate repo unless an access problem requires discussion. A PR can be marked draft when unfinished. Send Ismail the PR link or exact artifact path.
-
-Never commit `.env`, passwords, API keys, database URLs, `.venv/`, or real Takein information. Commit `.env.example` with placeholder values instead. If stuck, post the exact command, error, file path, and what you tried.
-
-## Manny: One reusable model
-
-1. In the DigitalOcean Jupyter environment if available, inspect the actual columns in O*NET 29.1 task data and Atlas task-country labels. Filter Atlas to the U.S. using its observed country field. Document where the files came from.
-2. Check `task_id` types, missing and duplicate IDs, and rows that do not match. Join the task text to U.S. `exposure_level` labels; print the source and joined row counts.
-3. Split the clean data into training and test sets. Train TF-IDF task-text features plus multiclass logistic regression. Report accuracy, macro F1, per-class results, and a limitation. Do not rename numeric labels without confirming their definitions.
-4. Save text processing and classifier together in one loadable pipeline. Show one prediction on a new task description. Add package requirements and a short README with exact commands.
-5. Push the code and small reviewable artifacts to your branch or send a reproducible handoff. Avoid committing huge raw public datasets by default. If blocked, share what works and the error now.
-
-**First proof to send:** Source/U.S./joined counts, runnable code, metrics, saved pipeline path, and how to run one inference. If you ran in DigitalOcean Jupyter, include evidence of that run; do not describe a local run as cloud training.
-
-### AI helper for Manny
-
-AI can help you learn or debug one step at a time. Start with this prompt and show the AI the **public file columns**, not passwords or private data:
+Takein is a fictional local food-delivery application. The project helps identify one to three work tasks to consider for AI assistance or limited automation, not build a real food-delivery service. Use public task data for the model and only clearly labeled, team-reviewed fictional Takein inputs for business prioritization. Never use real Takein customer, employee, order, payment or operational data.
 
 ```text
-I am a beginner working on an MIS 547 class project. Use the simplest possible Python approach. I have public O*NET 29.1 Task Statements and Global Automation Atlas task-country labels. The planned join is task_id, the U.S. filter should be confirmed from the actual country column, the target is exposure_level, and the model is TF-IDF plus multiclass logistic regression.
-
-First ask me for the exact filenames and column names. Then teach me one step at a time: check missing and duplicate IDs, join and print row counts, split train/test, train a baseline, report accuracy and macro F1, and save one complete pipeline. Explain each command in plain English. Do not add deep learning, embeddings, RAG, new datasets, or extra cloud services.
+O*NET 29.1 task text + U.S. Atlas exposure labels -> fitted task-exposure model
+New fictional task text -> saved model -> general exposure_level
+Separate fictional Takein workload/value/readiness/risk -> priority and explanation
+FastAPI -> PostgreSQL fictional request and result -> human-reviewed recommendation
+DigitalOcean deployment -> callable endpoint and documented cloud resources
 ```
 
-If an error occurs, ask:
+Support-request/technical-incident triage is a leading example, not the entire product. The model predicts Atlas `exposure_level`, **not** the routing team or category of a real support ticket. Ismail owns the active contingency model handoff and integration coordination; Aayushi owns the API/PostgreSQL foundation and integration/deployment support. Manny's separately assigned work may still be shared but is not required to unblock the active path.
+
+## Fast, safe sharing rule
+
+Post a GitHub PR/path, run command, one actual result and any blocker. The owner tests their own piece; the integrator checks the model-to-API interface and a complete local request; someone checks the live endpoint before submission. No whole-team approval meeting is needed for every file. Do not commit `.env`, `.venv`, credentials, unnecessarily large raw data, or real Takein information. Before **any assistant-initiated GitHub write**, Ismail must see complete content and explicitly approve that write.
+
+---
+
+# Ismail: Prepare the existing backup
+
+## What already happened
+
+The September 23 local Mac terminal record shows `takein_download_and_prepare.py`, `takein_model_contingency_runner.py`, and `takein_model_adapter.py`; O*NET 29.1 Task Statements and Atlas task-country labels; a U.S. Atlas subset; 18,776 joined rows; 0.5950 accuracy and 0.5559 macro F1; a saved `artifacts/model_pipeline.joblib`; and successful new-text inference through both the pipeline and adapter. The detailed terminal-based evidence is in the MIS547 Project File `takein-local-backup-model-record.md`. The code/model bytes have not been independently inspected here. This was **local Mac training**, not a DigitalOcean run, and the terminal record does not prove it is in shared GitHub.
+
+## What Aayushi needs
+
+- A reproducible Python environment and actual versions, especially scikit-learn/joblib, plus source and audit documentation.
+- The fitted model pipeline, adapter, and real `task_text` input/output example. Do not refit TF-IDF inside the API.
+- A clear location for model files, expected output label type (`'0'` through `'3'` in the reported adapter response), class probabilities/confidence if used, and explicit failure behavior if the model cannot load.
+- A short note that a general automation-exposure class is not a Takein-specific priority or support-routing class. The fictional priority layer stays separate.
+
+### Step 1: Find the files on your Mac
+
+In a Terminal, navigate to the local project folder and inspect without changing files:
+
+```bash
+cd ~/MIS547/takein
+pwd
+ls -lh takein_download_and_prepare.py takein_model_contingency_runner.py takein_model_adapter.py artifacts/model_pipeline.joblib
+ls artifacts
+```
+
+If a path is missing, report the exact error and check whether the files were moved. Do not invent a GitHub path for a local-only file.
+
+### Step 2: Confirm local environment and safe package list
+
+Activate the existing environment only if it still exists, then record versions and test imports:
+
+```bash
+source .venv/bin/activate
+python --version
+python -c "import pandas, sklearn, joblib, pyarrow; print(pandas.__version__, sklearn.__version__, joblib.__version__, pyarrow.__version__)"
+```
+
+The prior run used Python 3.13.15. Do not commit `.venv` or `pip freeze` with secrets. Put needed dependency versions into a reviewed requirements file; first confirm which libraries the scripts actually import. The first run failed on an unsupported `multi_class` keyword in the installed scikit-learn; the corrected local run removed it. Verify current code before reproducing.
+
+### Step 3: Inspect model and adapter interfaces
+
+Read the local scripts, source audit, join audit and metrics. Do not infer that a separate Atlas task-metadata CSV was downloaded, since the shown backup used a direct O*NET Task ID to Atlas `task_id` join. Confirm the model predicts `exposure_level` from task text. Re-run the locally recorded load-and-predict smoke test if the environment still works:
+
+```bash
+python -c "from takein_model_adapter import load_model, predict_task_exposure; m=load_model('artifacts/model_pipeline.joblib'); print(predict_task_exposure(m, 'Classify and route incoming technical support requests to the correct human team.'))"
+```
+
+Record the actual output and error if it fails. This uses public-trained model features and fictional example text; it is not a live customer record.
+
+### Step 4: Make a safe handoff
+
+Create a branch in the shared repository only after reviewing the exact files to be included. Provide scripts, fitted pipeline if the repository accepts the file, a concise README with source URLs, checksums, join counts, model metrics, training location, run/load commands and dependency versions. Do not include raw public files by default if large, `.venv`, `.env` or private material. Give Aayushi the PR/path and example actual adapter output. If the model artifact cannot be stored in GitHub, choose and document an approved transfer method; do not say it was pushed when it was not.
+
+### Step 5: Test in Aayushi's environment
+
+A local Mac test does not establish cross-machine compatibility. Aayushi or Ismail should install the documented dependencies in the API environment, load the file, and predict on one new task text. If it fails, record the exact package versions, error, command, artifact path and smallest fix. Confirm the API handles missing or corrupt model files with an explicit safe error instead of silently labeling a stub as real inference.
+
+### Step 6: Resolve the cloud-training evidence gap
+
+The instructor encouraged cloud data preparation/model training; the course requires DigitalOcean infrastructure for the end-to-end system. Decide and record where the actual final training runs and why retraining is needed at that cadence. If using the Lab 1 DigitalOcean Jupyter environment to rerun the scripts, record resource name, date, command, source checksums and output metrics. Until that run happens, report the backup as **Mac-trained**. Do not assert a monthly retraining schedule or a VM requirement solely from the instructor's conditional reply.
+
+## Helpful AI prompt for Ismail
 
 ```text
-Here is the exact error, the command that produced it, and the nearby code: [PASTE]. Here are the public dataframe column names: [PASTE]. Explain the cause in plain English and show the smallest correction. Do not redesign the project.
+I have an existing local Mac-trained TF-IDF plus logistic-regression pipeline for an MIS 547 fictional Takein project. It predicts Atlas exposure_level from public O*NET 29.1 task text and U.S. Atlas labels. I have a saved joblib pipeline and a small adapter. I need to package what already runs for a teammate's existing FastAPI/PostgreSQL app.
+
+First ask me for the exact three scripts, current imports, adapter function signatures, requirements, and a sanitized sample output. Then help me make the smallest safe README and cross-environment smoke test. Do not retrain, change dataset/target, mix fictional prioritization into model training, invent cloud evidence, or add services unless I ask. Explain one small step at a time and never request secrets.
 ```
 
-Run and understand the code yourself. Verify all AI suggestions against the actual files.
+## Troubleshooting prompt for the backup
 
-## Aayushi: One local API
+```text
+The existing model handoff failed at this command: [PASTE COMMAND]. Exact error: [PASTE]. Python and package versions: [PASTE]. Relevant code without credentials: [PASTE]. Show the smallest fix and one check that proves it works. Do not redesign the model or hide the failure behind a stub.
+```
 
-1. Make a small FastAPI app with `GET /health` returning `{"status":"ok"}`. Put the exact startup command in `api/README.md`.
-2. Add `POST /recommendations` accepting `{"task_text":"Read incoming support requests and route them to the right team."}`. For the first milestone, a result marked `stub_pending_model` is fine. Keep `human_review_required: true`. Do not present that stub as the final model.
-3. Connect PostgreSQL using an environment variable named `DATABASE_URL`. Create `assessments` and `recommendations` tables. Save a fictional request and its result; verify both records exist.
-4. Add `.env.example`, `.gitignore` for `.env` and `.venv/`, a basic error response, and safe logs without credentials or sensitive content.
-5. Test locally with curl and include the command and example output in the README:
+---
+
+# Aayushi: Integrate the existing API
+
+## Starting point
+
+The September 25 work log records PR #1 merged: a local FastAPI/PostgreSQL foundation with `GET /health`, `POST /recommendations`, linked `assessments` and `recommendations` tables and a **teammate-reported** local stub result. Pull the current merged code rather than rebuilding it. The examples below are illustrative; inspect the actual route/schema and README first.
+
+### Step 1: Start the existing app
+
+Follow the merged `api/README.md` install and run instructions. Confirm the actual dependencies and environment variables. Call `GET /health` and save the actual status; an example expected response is `{"status":"ok"}`. A local health response is not evidence of a cloud deployment.
+
+### Step 2: Check the current request/response
+
+Inspect `POST /recommendations`. A minimal illustrative fictional input is:
+
+```json
+{"task_text":"Read incoming customer support requests and route them to the correct team."}
+```
+
+The old example `model_status: stub_pending_model` and fixed `exposure_level: 2` were temporary. Keep them labeled until the real saved model is wired in. Do not present a hard-coded label as a model prediction.
+
+### Step 3: Confirm PostgreSQL persistence
+
+Use `DATABASE_URL` from a protected environment variable, never a committed value. Test one fictional request and confirm a linked row in `assessments` and `recommendations`. Store only fictional task/assessment values and the result needed for the proof of concept. Record sanitized IDs and output, not connection strings.
+
+### Step 4: Agree on the model contract with Ismail
+
+Read Ismail's actual adapter code and model README. Confirm `task_text` input, `predicted_exposure_level` label type and possible values, optional probabilities/confidence, path to `model_pipeline.joblib`, dependency versions and disclosure. The Atlas label is general task exposure; it does not identify a ticket's routing team or by itself decide the fictional company's priority.
+
+### Step 5: Replace the stub
+
+Load the saved fitted pipeline once in the app lifecycle appropriate for the current code, call the adapter on submitted task text, and use the returned prediction in the API response and database record. Keep separate fictional priority logic and human review. Do not fit TF-IDF again per request; previously unseen words have no learned vocabulary feature. If the model cannot load or predict, return and log an explicit safe error, not a pretend successful prediction.
+
+### Step 6: Protect secrets and add safe logs
+
+Keep local `.env` out of GitHub, include `.env.example` with placeholders, and check `.gitignore` covers `.env` and `.venv/`. Use protected deployment environment values after a hosting choice is actually made. Log request receipt, validation/model/database failures and successful completion without passwords, database URLs or sensitive request content. Record where logs are actually stored; the instructor's example services are suggestions, not deployed resources.
+
+### Step 7: Test locally
+
+Use the actual port/schema; if they match the earlier guide, a starting curl command is:
 
 ```bash
 curl -X POST "http://127.0.0.1:8000/recommendations" \
   -H "Content-Type: application/json" \
-  -d '{"task_text":"Read incoming support requests and route them to the right team."}'
+  -d '{"task_text":"Read incoming customer support requests and route them to the correct team."}'
 ```
 
-6. Push a branch to the shared repo and open a PR into `main` with what works and what is pending. Suggested files are `api/main.py`, `api/requirements.txt`, `api/README.md`, `db/schema.sql`, `.env.example`, and `.gitignore`. The actual working layout may differ.
+Run one valid new task and one invalid/empty input. Save actual JSON, error response, model artifact/version, and one sanitized linked database record. The owner or integrator can do this smoke test; no all-team reproduction is required.
 
-**First proof to send:** PR link, exact local start command, curl response, PostgreSQL stored-record evidence, and any blocker. After that, work with Ismail to load the team's saved model once at API startup, replace the temporary result, and test a real inference plus database write.
+### Step 8: Handoff and deploy
 
-### AI helper for Aayushi
-
-Use this prompt to learn one small piece at a time:
+Post the GitHub PR/path and exact run/test command. Once local integration works, coordinate the smallest practical DigitalOcean API/PostgreSQL service, resource diagram, access/network restrictions, secrets and logs. Test a live URL **from outside** the hosting environment with sample fictional data and record the result. A successful local curl is not a live endpoint.
 
 ```text
-I am a beginner building an MIS 547 class proof of concept. Teach me the smallest local FastAPI app with PostgreSQL. First make GET /health work. Then add POST /recommendations accepting fictional task_text and returning a clearly labeled temporary model result. Then store the fictional request and response in assessments and recommendations tables using DATABASE_URL from an environment variable. Include a curl test, a README, .env.example, a .gitignore for .env, and safe error logging.
-
-Start with the folder structure and one small step. Explain each file and how to test it before moving on. Do not add Docker, cloud deployment, authentication, a website, or Kubernetes yet. Never include real credentials.
+Aayushi update:
+PR/path and run command:
+Model file/version actually loaded:
+Valid/invalid curl input and actual output:
+Linked fictional database IDs:
+Safe logs/error handling:
+Blocker or next action:
 ```
 
-For a specific failure:
+## Helpful AI prompt for Aayushi
 
 ```text
-I ran this command: [PASTE]. This exact error appeared: [PASTE]. The relevant code is: [PASTE CODE WITHOUT SECRETS]. Explain the smallest fix and one test to verify it. Do not add unrelated tools or redesign the app.
+I have a merged local FastAPI app with PostgreSQL, GET /health and POST /recommendations. It currently reports a labeled temporary model result. Ismail has an existing joblib artifact with fitted TF-IDF and logistic regression plus an adapter that predicts Atlas exposure_level for new task text. I need the smallest change that loads this real artifact and replaces only the stub while preserving separate fictional-business priority logic and database writes.
+
+First ask me for the actual merged endpoint code, API README/schema, adapter functions and sanitized sample output. Then guide me through one small code change, one valid curl test, one invalid request and one linked fictional database record. Do not invent confidence, change the classifier target, paste secrets, or add a website, LLM, or Kubernetes. Explain each step plainly.
 ```
 
-Review the code, run it locally, and confirm the database record yourself. Do not paste a real `DATABASE_URL` into an AI tool.
-
-## Ismail: Connect and deploy
-
-1. Run Aayushi's README instructions and review Manny's code/model handoff. Agree on the `task_text` input, model artifact path, numeric label and probabilities, and human-review disclosure.
-2. Verify the API calls the **real** pipeline, then applies a separate, transparent fictional Takein assessment to produce a recommendation. Confirm the database stores the request and result. Test an empty request and a database failure as well as a valid request.
-3. Draft two diagrams: the data/training/inference flow and the cloud components/network boundary. Revise them to match what is **actually deployed**.
-4. Choose the smallest practical API and PostgreSQL setup in DigitalOcean, then deploy and test a live `curl` request. Keep credentials in protected environment settings and database access limited. Capture logs and one persisted fictional record.
-5. In the final report, include the business goal, data and model results/limitations, actual diagrams, live URL and sample curl, security and logs, actual cloud resources and normal monthly costs, an alternative-cost comparison, repository README/access, and citations. A free class credit does not make the underlying service cost zero.
-
-**Final proof to collect:** Live URL, exact sample request/response, stored record, deployed-resource diagram, logs/security evidence, cost comparison, and repository link accessible to the instructor.
-
-### AI helper for Ismail
+## Troubleshooting prompt for Aayushi
 
 ```text
-I am coordinating a small MIS 547 cloud design proof of concept for a fictional company. First ask me which API and database artifacts actually run and which DigitalOcean resources actually exist. Then help me produce a simple process diagram and cloud-resource diagram, a checklist for secrets/network/logging and a live curl test, and a normal monthly cost comparison. Label unbuilt resources as proposed. Keep the public task-exposure model separate from fictional business prioritization. Do not add Kubernetes, GPU, an LLM endpoint, or real customer data.
+My API/model/DB step failed. Exact command: [PASTE]. Exact error: [PASTE]. OS, Python/dependency versions and relevant code without secrets: [PASTE]. Expected versus actual result: [PASTE]. Show the smallest fix and one command to retest it. Do not redesign the application.
 ```
 
-Use AI to check wording and evidence gaps, not to invent screenshots, resource settings, costs, test results, or citations.
+---
 
-## Stop when the minimum works
+# Manny: Optional original model handoff
 
-Do not add a website, LLM endpoint, AI Agent, GPU, Kubernetes, RAG, another database, or a second model merely because the option exists. The final course project requires a working end-to-end DigitalOcean ML system and a callable endpoint with sample data. The course schedule lists October 10, 2026 at 11:59 p.m. Arizona time for the final.
+Manny's original assignment was to validate the O*NET/Atlas public-data join and train/evaluate a reusable baseline. As of Ismail's September 29 report no reviewable artifact had been handed off; do not assume whether private work exists. This work can still be shared but is **not** a prerequisite for integrating Ismail's approved contingency.
 
-## AI use and help
+### Step 1: Find the three public sources if using the original path
 
-AI may assist research and group assignments, but the course syllabus requires proper acknowledgment and citation. Check the code and claims before submission. Never paste passwords, tokens, private data, or real Takein information into a prompt. When blocked, send:
+- O*NET 29.1: visit https://www.onetcenter.org/dictionary/29.1/text/task_statements.html and download `Task Statements.txt`. Do not substitute the newest O*NET release.
+- Atlas metadata: visit https://github.com/prashgarg/global-automation-atlas/blob/main/data_intermediate/task_metadata.csv and use GitHub's download-raw control.
+- Atlas labels: visit https://github.com/prashgarg/global-automation-atlas/blob/main/data_intermediate/task_country_labels_analysis.parquet and download the raw Parquet file. Do not treat it as CSV.
+
+The existing contingency ran with O*NET Task Statements and Atlas labels directly; a separate Atlas metadata download was **not** shown. Inspect actual columns and code before describing either join path as executed.
+
+### Step 2: Set up one notebook in DigitalOcean Jupyter
+
+Use the Lab 1 environment if available. Name the actual input files and record where training ran. Start with one script/notebook, not a new cloud architecture. If access fails, send the exact error immediately.
+
+### Step 3: Inspect and filter
+
+Print actual columns, types, row counts and sample rows. Filter the Atlas labels to `iso3 == 'USA'` only after confirming the field. O*NET uses `Task ID`; Atlas uses `task_id`. Align types and note missing/duplicate values.
+
+### Step 4: Join and audit
+
+Join the documented sources by the validated identifier. Print original row counts, U.S. subset, intermediate/final matched rows, missing/duplicate IDs, excluded rows and several checked task-text/label examples. If the join fails, share a reproducible error rather than silently changing sources or target.
+
+### Step 5: Train one baseline
+
+Use task text, TF-IDF and multiclass logistic regression with Atlas `exposure_level` as the target. Split train/test, report accuracy, macro F1, class counts and one limitation. Do not claim this predicts Takein savings or actual ticket routing categories.
+
+### Step 6: Save and reload the fitted model
+
+Save fitted TF-IDF and classifier together, e.g. `models/takein_model_pipeline.joblib`. Record Python/package versions and run a new-task load-and-predict example. Explain unseen-word limitations. Do not put huge raw data or secrets in GitHub.
+
+### Step 7: Share exact artifact paths
+
+Post a runnable notebook/script, source versions, audit counts, metrics, saved pipeline, dependency/run instructions and one new-text output to a GitHub PR/path. If incomplete, state precisely what is done and what failed. This can be evaluated on its merits without interrupting the active contingency integration.
+
+## Helpful AI prompt for Manny
 
 ```text
-I was trying to:
-I ran:
-I got this exact error:
-File or GitHub path:
-What already works:
-What help I need:
+I am a beginner doing an MIS 547 public task-data model. First ask for my actual O*NET 29.1 and Atlas filenames/columns. Teach me one small step at a time to filter U.S. Atlas records, align Task ID/task_id, record join counts, train a TF-IDF plus logistic-regression exposure_level baseline, and save/reload one fitted joblib pipeline. Use public data only, explain code simply, and do not redesign the team's target, database or active integration path. When I get an error, ask for the exact command and traceback and suggest only the smallest correction.
 ```
+
+---
+
+# Ismail: Finish the course proof
+
+1. Confirm the real model's task-text input and exposure-label output in the existing API; preserve separate fictional Takein prioritization and human review.
+2. Keep the process-flow diagram and add the instructor-requested cloud-resource/network diagram. Label actually deployed resources differently from proposed ones; fix `QuickBite` to `Takein` wherever it appears.
+3. Explain where and when the final model was trained. The reported September 23 run was on a Mac; a DigitalOcean rerun requires actual evidence. Explain why the chosen retraining cadence fits the fictional use case rather than asserting a monthly schedule without reason.
+4. Document the actual selected secret storage, network controls and log destination. Provide real cost estimates including normal spend after course credits and a comparable alternative.
+5. Before submission, record a publicly reachable DigitalOcean inference URL, a valid and invalid sample curl, the response, a fictional stored-record demonstration, repository README/access for the instructor and citations. The final rubric does not require a polished UI.
+
+## Shared AI and status rules
+
+AI may explain errors, draft one code change, format a README or help check evidence gaps. Run and understand its output; never paste passwords, tokens, private data, or real Takein information into a prompt. Ask for targeted help after a short block, providing exact command, error, relevant code, file/path and what already works.
+
+Use these status words honestly: **local-only run**, **shared handoff**, **integrated local flow**, **cloud trained**, and **live endpoint** mean different things. Do not treat one as proof of another. Record meaningful status and ownership changes in the tracker and approved decision/context changes in the corresponding canonical documents.
