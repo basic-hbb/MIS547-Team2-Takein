@@ -1,6 +1,6 @@
 # MIS 547 Team 2: Decision Log
 
-**Proposed revision dated September 29, 2026.** This log records established decisions and Ismail's September 29 approval to use his local model contingency for integration. The instructor's advice is reported by Ismail; no instructor message is reproduced or independently inspected here.
+**Proposed status update dated September 30, 2026, awaiting Ismail's approval for application/publication.** Existing established decisions and contingency ownership are unchanged. Record the supplied local test evidence and model identity without claiming complete two-part integration or cloud deployment. Local patch approval did not authorize a GitHub push.
 
 | Date | Decision | Status | Notes |
 |---|---|---|---|
@@ -16,10 +16,11 @@
 | 2026-09-18 | Align canonical repository documents with the submitted Takein midterm. | Established decision | Restore the two-part design. |
 | 2026-09-29 | Adopt Ismail's September 23 locally trained contingency as the primary model artifact to package and integrate with the API. | Approved by Ismail; integration pending | Ismail reports that the instructor advised proceeding with his contingency. As of Ismail's September 29 update, no reviewable model/data handoff had arrived from Manny. The existing local run reported 18,776 joined rows, accuracy 0.5950, macro F1 0.5559, a loadable `model_pipeline.joblib`, and a working adapter. This avoids delaying integration; it does not mean the shared API or cloud deployment already uses the model. Evidence: MIS547 Project File `takein-local-backup-model-record.md`. |
 | 2026-09-29 | Assign Ismail ownership of the active contingency model handoff and integration coordination; keep Aayushi on API/PostgreSQL and deployment support. | Approved by Ismail; status/ownership update | Manny's original assignment and any potential later artifact should be recorded fairly, but the critical path no longer waits for it. Do not infer motives or claim no private work exists. Record this ownership update in context and tracker. |
+| 2026-09-30 | Record the local real-model API/PostgreSQL smoke-test milestone and model identity. | Verified artifact from Ismail's terminal; proposed status record awaiting approval | Health 200; valid recommendation 200 with exposure 2/human review; blank input 422; SQL confirmed assessment 1 and zero blank assessments. Model is 6,046,796 bytes, SHA-256 db7a363e24b33e9c75b540ece62926ff24d998c82a90673b8cf0ba00e41cfd82. Separate fictional prioritization, shared handoff and cloud deployment remain unfinished. Proposed record: docs/local-model-handoff.md. |
 
 ## Unchanged Boundaries
 
-No change is approved here to the fictional Takein scenario, two-part use case, O*NET/Atlas sources, `exposure_level` target, baseline model family, PostgreSQL database, human-review boundary, or DigitalOcean course deliverable. The current pipeline was trained on a Mac, **not** on DigitalOcean. Cloud training location, actual deployment resources, retraining cadence, integration test, and final endpoint evidence remain to be documented or implemented; do not invent their completion.
+No change is approved here to the fictional Takein scenario, two-part use case, O*NET/Atlas sources, `exposure_level` target, baseline model family, PostgreSQL database, human-review boundary, or DigitalOcean course deliverable. The current pipeline was trained on a Mac, **not** on DigitalOcean. The local exposure-model/API/PostgreSQL smoke test passed from supplied terminal evidence. Full two-part integration, shared handoff, cloud training, actual deployment resources, retraining cadence and final public endpoint remain to be documented or implemented; do not invent their completion.
 
 ## Change Procedure
 

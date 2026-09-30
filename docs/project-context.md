@@ -1,6 +1,6 @@
 # MIS 547 Team 2: Canonical Project Context
 
-**Proposed revision dated September 29, 2026.** This text records Ismail's decision to use his existing local model contingency for the integration path. It is not evidence that the GitHub repository, DigitalOcean training environment, or deployed API has already been updated.
+**Proposed status update dated September 30, 2026, awaiting Ismail's review and approval for application/publication.** Preserve the September 29 approved contingency decision. New evidence below comes from terminal output supplied by Ismail, not an assistant execution on the Mac. No scope, model, dataset, target, ownership or cloud-architecture change is proposed. Full fictional prioritization and cloud deployment are not complete.
 
 ## Project Scenario
 
@@ -33,10 +33,18 @@ Ismail reports that the instructor advised using his contingency plan, and Ismai
 
 ## Implementation Status and Blockers
 
-- **Verified artifact from dated project work log:** Aayushi's FastAPI/PostgreSQL foundation was merged in PR #1 on September 25. Her reported local API/database test used a clearly labeled temporary model result; this does not establish real inference or a live deployment.
-- **User-provided local evidence:** Ismail's backup pipeline and adapter loaded and predicted in his Mac environment. The local scripts, dependencies, and artifact still need inspection and a portable shared handoff.
-- **Not yet verified:** The fallback in the API, a complete fictional-assessment-to-PostgreSQL result, training on DigitalOcean, a deployed live endpoint, and a selected retraining cadence or cloud resource plan. The instructor encouraged cloud training; do not describe the Mac run as cloud training. Record the actual location and timing of every run.
-- **Current task:** Package and test Ismail's contingency pipeline with Aayushi's API, keep fictional priority logic separate, then validate the local end-to-end flow and deploy the smallest course-compliant DigitalOcean service. Cloud training or rerun needs an explicit implementation record before it can be claimed complete.
+- **Verified artifact from prior work log:** Aayushi's FastAPI/PostgreSQL foundation was merged in PR #1 on September 25. Her earlier local test used a temporary result.
+- **Verified artifact, supplied terminal evidence, September 30:** Ismail applied the approved real-model API patch locally. The fitted Pipeline loaded through the adapter in the separate API .venv and predicted exposure 2 for the fictional support-routing example. Dependencies installed and pip check passed.
+- **Verified artifact, supplied terminal evidence:** Startup loaded the model and initialized tables. Health returned 200; the valid fictional POST returned 200 with trained_model, exposure_level 2 and human_review_required true; blank input returned 422. Independent SQL confirmed linked assessment 1 with that task/result and zero blank assessments.
+- **Milestone boundary:** Local saved-model inference, HTTP validation/response and linked PostgreSQL persistence passed a smoke test. The separate fictional-business ranking is not implemented in the current endpoint, so the full two-part POC is not complete.
+- **Verified model identity from supplied output:** models/takein_model_pipeline.joblib is 6,046,796 bytes, classes 0 through 3, SHA-256 db7a363e24b33e9c75b540ece62926ff24d998c82a90673b8cf0ba00e41cfd82. This digest was computed on Ismail's Mac; no assistant re-hash or shared publication is claimed.
+- **Shared handoff status:** API patch/model remain local working-copy changes. Reviewed scripts/audits/provenance and a published PR still need completion. No GitHub push or canonical-document update has been performed by this workflow.
+- **Unknown/unverified:** Full two-part integration, DigitalOcean training/deployment/public endpoint, production database/network/secrets controls, scanning/centralized observability, retraining cadence and final costs.
+- **Current task:** Apply/publish approved status and handoff records safely, keep the real-model milestone reviewable, then implement separate fictional prioritization and validate/deploy the course POC. Do not repeat completed setup without a specific diagnostic reason.
+
+## September 30 Local Test Setup
+
+Container mis547-team2-postgres uses image postgres:18 and persistent volume mis547-team2-postgres-data. Host binding is 127.0.0.1:5433 to container 5432. This is a local development test, not the selected cloud architecture. Private DATABASE_URL is in api/.env; API serves on 127.0.0.1:8000. The new proposed shared ignore rules preserve the existing patterns and add .venv/. Detailed proposed evidence/handoff path: docs/local-model-handoff.md. Localhost does not establish an instructor-accessible cloud endpoint.
 
 ## System Boundary
 
