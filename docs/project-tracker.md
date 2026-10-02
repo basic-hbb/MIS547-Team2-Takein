@@ -1,45 +1,41 @@
 # MIS 547 Team 2 Project Tracker
 
-**Proposed October 1, 2026 update, awaiting Ismail's approval and publication.** The deployed sample now has two-part/cloud smoke-test evidence. The implementation and these newer records are not yet published. GitHub PR #2 was rechecked open, draft and unmerged at head a506171ddb6bae1926fbc16871d26892e11137dc. No write or merge has been authorized by this proposal.
+## October 1 verified checkpoint
 
-## Established Context and Course Date
+The 12-file prioritization/deployment/canonical batch is published on integrate-contingency-model in `23cbe0b15c6b5345837c06dfc88ebf1b22c04744`. PR #2 was verified open, draft and unmerged. Mac scoring-suite output was OK. Full sample model-plus-fictional-ranking/public-response/cloud-SQL smoke test passed earlier. No merge/redeployment or cloud training occurred.
 
-Fictional 25-person Takein identifies one to three first-90-day AI opportunities using public exposure inference plus separate disclosed fictional prioritization. Human review is required; support/incident triage is a leading example, not the entire product. No real Takein data or autonomous operational action.
+The next README/training/evidence batch is a proposal awaiting local application/publication approval. It corrects publication/test wording and packages reviewed original Mac records, not a new training run.
 
-O*NET 29.1 / Atlas U.S. task records join by task ID; exposure_level target; TF-IDF/logistic regression; PostgreSQL serving database. Ismail owns the approved contingency artifact/provenance/integration; Aayushi retains the API/PostgreSQL foundation and integration/deployment support. Manny's private progress is unknown and the critical path does not wait for it.
+## Established context and deadline
 
-Course deadline correction: uploaded schedule groups Final Course Project with October 11, 2026 at 11:59 PM Arizona time. October 10 applies to Student Course Survey. This corrects the older tracker wording; it is not a team scope decision. Recheck the current course assignment for later changes.
+Fictional 25-person Takein identifies up to three first-90-day AI opportunities through public exposure inference plus separate fictional prioritization; support/incident triage is a leading example; all human reviewed. O*NET 29.1 / Atlas USA task-ID join; exposure_level; TF-IDF/logistic regression; PostgreSQL. No real Takein data/autonomous operational action.
 
-## Active Work
+Ismail owns active contingency/provenance/integration and report/deployment coordination; Aayushi retains API/PostgreSQL foundation and support; Manny's private progress is unknown and no undelivered artifact blocks the approved path.
 
-| Owner | Artifact or test | Status | Evidence or smallest remaining action |
+Course schedule groups final project with October 11, 2026 at 11:59 PM AZ; survey October 10. Course facts remain separate from team scope; verify a later live assignment change if present.
+
+## Active work
+
+| Owner | Artifact | Status | Evidence or smallest remaining action |
 |---|---|---|---|
-| Ismail, contingency handoff | Pipeline, adapter, dependencies, reproducible training/source/audits | Model/API published earlier; provenance handoff incomplete | Saved pipeline 6,046,796 bytes; Mac SHA-256 db7a363e24b33e9c75b540ece62926ff24d998c82a90673b8cf0ba00e41cfd82. Earlier Mac run: 18,776 rows, accuracy 0.5950, macro F1 0.5559. Package reviewed scripts/audits; separate Atlas metadata step was not shown. |
-| Aayushi, foundation; Ismail, integration | Saved-model inference, HTTP and linked PostgreSQL persistence | September 30 local smoke test passed; model/API earlier published in draft PR #2 | PR #1 foundation credited to Aayushi. Supplied health/valid POST 200, blank 422, linked assessment 1 and blank count 0. Preserve history; no claim of exhaustive testing. |
-| Ismail with Aayushi support | Separate fictional prioritization | Implemented and deployed; sample two-part smoke test passed; publication pending | Reviewed api/takein_prioritization.py, api/main.py, examples/priorities-example.json and tests/test_takein_prioritization.py. demo-v1; bounded fictional ratings; all review-required; first two shortlisted, high-risk complaint deferred. Eleven offline rule tests passed in assistant environment, not a supplied Mac/CI run. |
-| Ismail with Aayushi support | Cloud serving and persistence | Public sample and independent cloud SQL passed; deployment files publication pending | Reported host 45.55.79.89; app /opt/Team2-Project; Compose project team2-project. Public POST 200; SQL matches batch c6fb6376-4e4c-48af-b27d-d1d74b9a7d3b, assessments 1-3, scores 80.00/62.50/58.75. Risk 6 returns 422. Capture exact provider/runtime metadata without exposing credentials. |
-| Ismail | Coordinated publication and handoff | Current task: review/approve full batch | Existing branch integrate-contingency-model, draft PR #2. Review all 12 changed/new files, apply approved document replacements, then obtain separate exact commit/push approval. Do not merge or alter PR readiness without separate approval. |
-| Ismail, active model owner | Cloud training/retraining and cadence | Not evidenced; current artifact Mac-trained | Review/publish reproducible training code and capture justified cloud training/retraining provenance, capacity/timing and cadence. Do not claim cloud deployment means cloud training. |
-| Ismail, security/observability coordination; team review | Threat model, controls, safe logs/scans and costs | Partial basic implementation; final evidence incomplete | Placeholder .env.example; reviewed .dockerignore exclusions; parameterized DB writes; basic sanitized application logs. API is HTTP; firewall/TLS/auth/rate limits/least privilege, central monitoring/recovery and scans not established. No full-history secret-scan claim. Capture resource and spend evidence. |
-| Manny, earlier assignment | Share separately assigned reviewable artifact | Prior handoff unreported as of September 29; current private work unknown | Record any actual artifact fairly; do not infer motives/private completion or replace active pipeline without approval. |
-| Ismail, final-report coordination with contributions | Diagrams, limitations, data/model explanation, security/logs, cost comparison, README/access, citations and callable example | Pending remaining rubric evidence | Public endpoint/sample now supports part of the handoff. Repositories must describe functionality and be accessible to instructor. Final report is not complete. |
+| Ismail | Serving pipeline/adapter/API compatibility | Earlier published; local/cloud sample inference passed | Artifact 6,046,796 bytes; Mac SHA-256 db7a363e24b33e9c75b540ece62926ff24d998c82a90673b8cf0ba00e41cfd82; earlier Mac training 18,776 rows, accuracy 0.5950, macro F1 0.5559. No new serving binary. |
+| Aayushi foundation; Ismail integration | FastAPI and PostgreSQL | Foundation PR #1 credited; integrated milestone published | Local health/valid POST 200, blank 422, linked SQL and zero blank assessments; preserve actual attribution. |
+| Ismail with Aayushi support | Separate demo-v1 prioritization | Implemented, deployed, reviewed and published in 23cbe0b | Public sample first two shortlist; complaint deferred. Eleven rule tests passed in assistant environment; Mac publication suite also returned OK. Not CI/full API coverage. |
+| Ismail with Aayushi support | Cloud serving/persistence | Outside-host sample plus independent SQL passed | Batch c6fb6376-4e4c-48af-b27d-d1d74b9a7d3b; scores 80.00/62.50/58.75; risk 6 -> 422. Preserve passed evidence; do not rerun without need. |
+| Ismail | READMEs/training/provenance handoff | Current task: proposed coordinated batch | Two existing READMEs are stale; replace with current instructions, package unchanged reviewed scripts plus seven original evidence files and core pins; synchronize records. No retraining/code-runtime changes. |
+| Ismail | Cloud training/cadence | Deferred/not started; not waived | Ismail explicitly reported helper unrun. Mac-trained model remains live; no cleanup/new candidate. Describe actual training location and unmeasured time/memory; any future policy is a labeled proposal. |
+| Ismail with team review | Security/observability/cost evidence | Partial basic implementation; final evidence pending | Input gates/parameterized writes/basic sanitized logs and placeholder/ignore rules exist. TLS/auth/rate limits/firewall/least privilege/central logs/scans/recovery not established. Capture provider settings and spend, no invented costs. |
+| Manny | Separately assigned artifact | Prior handoff unreported September 29; current private work unknown | Record any actual later artifact fairly; no motives or private-completion assumptions. |
+| Ismail, report coordination with contributions | Diagrams, report, README/access, citations, endpoint sample | Pending remaining rubric work | Public endpoint/sample supports handoff; instructor collaborator access still needs verification. No final-grade/completion claim. |
 
-## Evidence Boundaries
+## Evidence limits and safety
 
-The cloud sample returned exposure 2 for each of three demonstration tasks, demo-v1, inputs_are_fictional true and human_review_required true. Independent SQL matched stored fictional inputs/results. Eligible scores were 80.00 and 62.50; high-risk score 58.75 was deferred. Invalid risk 6 returned HTTP 422. No before/after invalid-request row-count test, restart, volume recovery, load test or exhaustive security test is claimed.
+Host snapshot supplied October 1: 2 CPUs; 3.8 GiB RAM total, 3.1 GiB available; 73 GB available disk; API about 120.2 MiB, DB 32.61 MiB. This is serving headroom only, not measured training capacity/duration or provider pricing. Running container names: team2-project-api-1 and team2-project-db-1.
 
-Evidence comes from Ismail's terminal output; the assistant did not independently execute cloud POST/SQL. Its parsing and 11 rule tests used the uploaded source in its own environment only. Browser retrieval of the public endpoint failed and is not independent verification.
+Cloud app /opt/Team2-Project; project team2-project; API port 80; reviewed DB image postgres:18, no published host port, declared volume/healthcheck/bridge. Exact provider ID/region/size/image/firewall/runtime volume proof remains separate. No restart/recovery/load test, full secret-history/container scan or invalid-request before/after count is claimed. /health is static.
 
-The reviewed Compose config declares postgres:18, a postgres_data volume at /var/lib/postgresql, DB healthcheck, shared bridge network and API host port 80. PostgreSQL has no host port mapping. A network name does not establish isolated networking, and declared volume/config does not replace runtime inspection. Do not invent resource ID, region, size, firewall or provider spend.
+Supplied training audit/report/matrix records now agree by recalculation, but no new fit was performed; split duplicate-text overlap still unverified. Atlas URL is mutable. Raw data, generated candidate models, .env/.venv and private material must not enter this batch. Original training workspace ~/MIS547/takein and local/cloud containers/config/data are preserved.
 
-## Development and Safety
+The four original document backups are at /Users/ismail/MIS547/takein-docs-before-oct1-l3dc7t2k per supplied apply output. Backups are not GitHub publication evidence. Local development resources mis547-team2-postgres / mis547-team2-postgres-data / 127.0.0.1:5433 remain distinct from cloud serving.
 
-September 30 local resources: mis547-team2-postgres; postgres:18; volume mis547-team2-postgres-data; localhost binding 127.0.0.1:5433. Private api/.env and separate .venv remain local. Cloud runtime is separate. Do not recreate containers/volumes/config or blindly rerun deployment. Current runtime must be checked after future changes.
-
-Do not commit real .env, credentials, SSH private material, .venv, cache files or unnecessary raw data. Shared .gitignore travels with the repository; local exclusions alone do not protect future clones. Selected review is not comprehensive secret scanning.
-
-## Status and Approval Rules
-
-Established decision means recorded/approved policy; verified artifact means inspected files or clearly attributed supplied results; proposal awaits approval; unknown is not documented or verifiable. A passed smoke test does not mean final production/course completion. Record exact blocker, owner and smallest next action.
-
-Synchronize context/log/tracker for approved changes. Show complete proposed contents and obtain explicit approval before GitHub writes. Local replacement, commit, push, PR edit/readiness, merge and runtime actions are separate approval boundaries. Keep readable Project-file copies synchronized after publication.
+Established decisions are approved/documented policy; verified artifacts are inspected files or attributed results; proposals await approval; unknowns are not verifiable. Every write/merge/runtime change requires complete reviewed contents and explicit approval. Update canonical records together and synchronize readable Project copies after publication; local approval is not push approval.

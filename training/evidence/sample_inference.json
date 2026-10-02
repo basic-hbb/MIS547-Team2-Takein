@@ -1,0 +1,11 @@
+{
+  "task_text": "Classify and route incoming support requests to the appropriate human team.",
+  "predicted_exposure_level": "2",
+  "class_probabilities": {
+    "0": 0.13943728638555897,
+    "1": 0.14301312360277177,
+    "2": 0.43122730674408266,
+    "3": 0.2863222832675866
+  },
+  "disclosure": "This is a general public-data task exposure signal. It is not a layoff prediction, ROI guarantee, or autonomous operational decision."
+}

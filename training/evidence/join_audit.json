@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-09-23T14:12:40.882386+00:00",
+  "onet_source": "data/Task_Statements.txt",
+  "atlas_source": "data/atlas_us.csv",
+  "join_key": "task_id",
+  "target_label": "exposure_level",
+  "onet_raw_rows": 18796,
+  "atlas_raw_rows": 18797,
+  "onet_clean_rows": 18796,
+  "atlas_clean_rows": 18797,
+  "onet_unique_task_ids": 18796,
+  "atlas_unique_task_ids": 18797,
+  "joined_rows": 18776,
+  "onet_unmatched_task_ids": 20,
+  "atlas_unmatched_task_ids": 21,
+  "onet_task_text_conflicts_resolved_by_first_row": 0,
+  "atlas_label_conflicts": 0,
+  "class_counts": {
+    "0": 2964,
+    "1": 4880,
+    "2": 7588,
+    "3": 3344
+  }
+}

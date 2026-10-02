@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.5950479233226837,
+  "macro_f1": 0.5559105168328011,
+  "weighted_f1": 0.5810656224949322,
+  "training_rows": 15020,
+  "test_rows": 3756,
+  "labels": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "random_state": 547,
+  "test_size": 0.2
+}
