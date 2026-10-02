@@ -1,0 +1,30 @@
+{
+  "inputs_are_fictional": true,
+  "top_n": 3,
+  "candidates": [
+    {
+      "name": "Support-request triage assistance",
+      "task_text": "Classify and route incoming technical support requests to the correct human team.",
+      "workload": 5,
+      "value": 4,
+      "readiness": 4,
+      "risk": 2
+    },
+    {
+      "name": "Weekly incident summaries",
+      "task_text": "Summarize recurring technical incidents for a weekly human staff review.",
+      "workload": 3,
+      "value": 3,
+      "readiness": 4,
+      "risk": 1
+    },
+    {
+      "name": "Complaint-response drafting",
+      "task_text": "Draft responses to customer complaints for review and approval by a human support agent.",
+      "workload": 4,
+      "value": 4,
+      "readiness": 2,
+      "risk": 4
+    }
+  ]
+}
