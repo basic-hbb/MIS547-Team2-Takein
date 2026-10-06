@@ -1,50 +1,35 @@
 # MIS 547 Team 2 Project Tracker
 
-**Proposed revision: September 29, 2026.** Track concrete artifacts and tests, not assumed progress. This tracker records Ismail's approved switch to his existing local contingency for the active integration path. Use only public model-training data and fictional Takein assessments. It does not claim the current repository or Project-file copy has been updated.
+## October 6 checkpoint
 
-## Where we are
+Verified artifact: PR #2 is open, ready for review and unmerged at 379bf354b429e99ca0b29d7a378b7b1b4fdc4ac6. Seven commits, 32 changed files before this proposed documentation commit. This file is a Proposal until approved publication is verified.
 
-**Scenario and use case:** Fictional Takein, a 25-person local food-delivery application. The proof of concept uses a general public-data task-exposure model and a separate fictional-business ranking step to identify one to three first-90-day AI-assistance opportunities. Human review is required. Support-request and technical-incident triage is a leading example, not the entire product.
+Established decision: fictional 25-person Takein; public exposure plus separate fictional prioritization; O*NET 29.1/Atlas USA task-ID join; exposure_level; TF-IDF/logistic regression; PostgreSQL; human review. No real Takein data or autonomous action.
 
-**Established technical decisions:** O*NET 29.1 task text plus U.S. Global Automation Atlas labels joined on aligned task IDs; Atlas `exposure_level` target; TF-IDF and multiclass logistic regression baseline; PostgreSQL serving database; minimum DigitalOcean inference endpoint. A separately downloaded Atlas task-metadata file was not shown in Ismail's local fallback run; inspect code and explain the direct join correctly.
-
-**Deadline recorded in prior tracker:** October 10, 2026, 11:59 p.m. Arizona time. Verify against the course schedule for any change.
-
-## Active work
-
-| Owner | Next artifact or test | Status as of September 29 | Evidence or precise gap |
+| Owner | Work | Current evidence/status | Remaining action |
 |---|---|---|---|
-| Ismail, contingency model handoff | Package local `takein_download_and_prepare.py`, `takein_model_contingency_runner.py`, `takein_model_adapter.py`, `artifacts/model_pipeline.joblib`, dependency versions, source/audit records, and a repeatable new-task inference example; supply safe run instructions and a shared PR/path | Approved primary model integration path; local run evidenced; shared handoff and portability not verified | September 23 terminal record in MIS547 Project File `takein-local-backup-model-record.md`: 18,776 joined rows, 0.5950 accuracy, 0.5559 macro F1, saved model and adapter prediction. The run was on Ismail's Mac, not DigitalOcean. Do not upload `.venv`, secrets, or unnecessarily large raw files. |
-| Aayushi, FastAPI and PostgreSQL | Load Ismail's fitted pipeline and adapter as appropriate, replace `stub_pending_model`, keep fictional priority logic separate, test valid/invalid API requests and linked database records | Foundation merged; model integration not yet verified | PR #1 merged September 25: https://github.com/basic-hbb/MIS547-Team2-Takein/pull/1 . Reported earlier local request and matching PostgreSQL record used a temporary stub. Use current code/schema, not an assumed guide example. |
-| Ismail, integration and final evidence | Agree with Aayushi on task-text input, exposure-label output, model path, dependencies and failure behavior; help with integration code/test as needed; coordinate cloud/network diagram, security/log/cost evidence | In progress; now use contingency as the active model path | Actual integrated test, cloud training and deployed URL are not yet documented. Instructor advice to use the contingency was reported by Ismail September 29. |
-| Manny, earlier assigned model work | If a reviewable notebook, counts, metrics and saved pipeline exist, share exact PR/path and status; do not block the active integration path | No reviewable handoff reported to Ismail as of September 29; private work unknown | Manny relayed an instructor reply about VM/training design but no artifact link. No motive or unobserved work is inferred. |
-| Ismail and Aayushi, local integration | Run one new task text through the fitted pipeline, separate fictional prioritization, FastAPI response and PostgreSQL storage; test one invalid input | Not verified end-to-end | Record sanitized curl input/output, model artifact/version, error behavior and linked fictional database record. One responsible integrator test is enough; no group-wide review of each intermediate step. |
-| Ismail and Aayushi, cloud proof of concept | Decide and document training location/cadence; run on DigitalOcean if used, then deploy smallest viable API/PostgreSQL service and test from outside hosting environment | Not yet verified | Do not call the Mac run cloud training. Record actual resources, network/security controls, secrets, logs, live URL, valid/invalid curl outputs, stored record and costs. |
-| Ismail, final report with team contributions | Preserve process-flow diagram; add cloud-resource/network diagram; document model limitations, TF-IDF at inference, OOV behavior, training location, security, observability, spend comparison, README/access, endpoint and citations | Pending integration/deployment evidence | Distinguish proposed resources from deployed ones and public training data from fictional Takein inputs. |
+| Ismail | Active model/provenance | Serving artifact and original Mac scripts/evidence published; 18,776 rows, accuracy 0.5950, macro F1 0.5559 | No replacement or rerun proposed |
+| Aayushi foundation; Ismail integration | API/PostgreSQL | Foundation PR #1; integrated local/cloud smoke tests supplied | Preserve attribution and working deployment |
+| Ismail with Aayushi support | Demo-v1 prioritization | Published; cloud response/SQL match, risk 6 = 422; offline tests passed | No new scoring changes |
+| Ismail with Aayushi support | Cloud serving | Team2-Project; public API and internal PostgreSQL; current health evidence October 5 | Final near-submission availability check; persistence/recovery not exhaustively tested |
+| Ismail | Security/scans | Trivy workflow published and completed; firewall screenshot supplied; masked example-password check different | Findings documented, not fixed; no history rewrite |
+| Ismail | Logs/resources/cost | Container logs, reported Droplet $24/month and resource snapshot | Keep limitations; no central alerts or measured cloud training |
+| Ismail | Documentation/PR | PR ready for review October 6; proposed README/canonical/handoff/network replacements | Review full content, approve publication, verify checks, obtain separate merge approval |
+| Ismail | Instructor access | Pending GitHub invitation reported; accepted collaborator absent at latest check; DO access separately reported | Verify accepted GitHub access |
+| Ismail with contributions | Final report | Short draft exists; password and AI wording agreed | Add Aayushi's paragraph when supplied; finalize wording/layout/references; submit |
+| Ismail | Cloud training/retraining | Mac-trained; isolated helper never started, no waiver verified | Disclose actual location; no new run or calendar cadence proposed |
+| Manny | Assigned model/data artifacts | None supplied as of October 6, according to Ismail; no implementation contribution available for review or integration | Active integration proceeded with Ismail's artifact; no dependency on Manny's handoff |
 
-## Why the critical path changed
+## Evidence and boundaries
 
-**Established decision, September 29:** Ismail reports instructor advice to proceed with his contingency and approves it. The model backup already had a reported successful local run on September 23; no reviewable Manny handoff had been supplied as of Ismail's September 29 update. Adopting the available artifact protects the remaining integration and deployment time. This is not a personal assessment of Manny and does not silently credit or erase anyone's work. Changes to active model-handoff ownership are recorded in the decision log and project context.
+Local September 30: health/valid POST 200, exposure 2, blank 422, linked SQL and zero blank rows. Public October 1: batch c6fb6376-4e4c-48af-b27d-d1d74b9a7d3b, scores 80.00/62.50/58.75, first two shortlist, complaint deferred; SQL matches. No invalid-request before/after cloud count, load/recovery/penetration test or new training reproduction claimed.
 
-## Lean status rules
+Five HIGH image findings and one HIGH Dockerfile root-user finding remain open; CI uses exit code 0. The password check reads current container configuration, not historical usage or PostgreSQL's stored password. History unchanged. Firewall permits HTTP to all and SSH from one admin IP; host ufw inactive at supplied check. No TLS/auth/rate limit/central log store or verified recovery.
 
-- **Awaiting artifact:** Work may exist privately but no runnable path/PR is available.
-- **Local evidence:** Owner supplied a command and output, but portability and shared use are not verified.
-- **Ready for integration:** Code/artifact path, requirements, one input/output example and run instructions are available.
-- **Integrated:** A real saved model, separate fictional prioritization, API and PostgreSQL completed one recorded local request.
-- **Cloud verified:** A live endpoint was called from outside hosting and returned documented output with appropriate stored-record/log evidence.
-- **Blocked:** Record exact error, owner and smallest next action.
+Course fact: uploaded schedule final project October 11, 2026, 11:59 PM AZ; survey October 10. Recheck live course changes. Report completion and peer evaluation remain separate from PR merge.
 
-## Minimal update format
+## Safety and approvals
 
-```text
-Date and owner:
-PR/file path or local-only location:
-Command and actual result:
-What remains unverified:
-Blocker and next action:
-```
+Live app /opt/Team2-Project; Compose project team2-project. Local development container mis547-team2-postgres and port 127.0.0.1:5433 are separate resources. Never blindly recreate containers/volumes, replace private api/.env or server .env, or promote another model.
 
-## Decision and privacy rules
-
-Use `docs/project-context.md` and `docs/decision-log.md` for approved decision/ownership changes. Do not claim a local run is a live cloud endpoint or invent instructor requirements. Never put credentials, real Takein data, or private personnel assessments in shared files. Before any GitHub create/update/push, Ismail must review the complete proposed content and explicitly confirm that specific write.
+Use context/log as authoritative decisions. Label Established decision, Verified artifact, Proposal and Unknown. Show full contents and obtain approval before publication; separate approval for merge/runtime changes. Keep canonical records and Project copies aligned. Do not commit real credentials, keys, .venv, unnecessary raw data or private personnel notes.

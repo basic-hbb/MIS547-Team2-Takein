@@ -3,3 +3,8 @@ uvicorn[standard]>=0.29
 psycopg2-binary>=2.9
 pydantic>=2.6
 python-dotenv>=1.0
+# These model dependencies match Ismail's reported local environment.
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.5.3
+scipy==1.18.1

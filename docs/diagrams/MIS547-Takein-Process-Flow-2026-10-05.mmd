@@ -1,0 +1,90 @@
+flowchart TB
+    subgraph TRAIN["A. Source preparation and training: Student Mac"]
+        direction TB
+        ONET["O*NET 29.1 Task Statements<br/>Task ID and task text"]
+        ATLAS["Atlas task-country exposure labels<br/>Filter iso3 = USA"]
+        JOIN["Clean types and text; audit missing IDs and conflicts<br/>Direct Task ID to task_id join<br/>18,776 matched tasks; target = exposure_level"]
+        SPLIT["Stratified 80/20 split; seed 547<br/>15,020 training rows; 3,756 test rows"]
+        TRAINSET["Training subset"]
+        TESTSET["Held-out test subset"]
+        FIT["Fit Pipeline on training text only<br/>TF-IDF features plus multiclass logistic regression"]
+        EVAL["Apply fitted Pipeline to held-out test text<br/>Accuracy 0.5950; macro F1 0.5559"]
+        ART["Save fitted transformer and classifier together<br/>Record source hashes, versions, audits and metrics"]
+        ONET --> JOIN
+        ATLAS --> JOIN
+        JOIN --> SPLIT
+        SPLIT --> TRAINSET
+        SPLIT --> TESTSET
+        TRAINSET --> FIT
+        FIT --> EVAL
+        TESTSET --> EVAL
+        EVAL --> ART
+    end
+
+    subgraph START["B. Existing DigitalOcean API startup"]
+        direction TB
+        LOAD["Controlled transfer of trusted saved artifact<br/>Load Pipeline once and initialize PostgreSQL schema"]
+        READY{"Startup succeeds?"}
+        MEMORY["Fitted Pipeline available in API memory"]
+        ABORT["Abort startup on model or database failure<br/>Sanitized error; no substitute prediction"]
+        ART --> LOAD
+        LOAD --> READY
+        READY -->|Yes| MEMORY
+        READY -->|No| ABORT
+    end
+
+    subgraph SERVE["C. Online fictional prioritization: POST /priorities"]
+        direction TB
+        INPUT["Fictional task descriptions and business ratings<br/>workload, value, readiness and risk"]
+        VALID{"Request valid?<br/>fictional flag = true; 1 to 20 candidates<br/>strict ratings 1 to 5; top_n 1 to 3<br/>nonblank bounded text"}
+        BAD["HTTP 422 validation response<br/>Do not infer or persist a valid priority batch"]
+        PREDICT["Use saved TF-IDF transformation and classifier<br/>Predict exposure_level 0 to 3 for each task<br/>No fitting or retraining per request"]
+        MODELERR["Explicit failure<br/>503 if model unavailable; 500 if inference fails"]
+        SCORE["Separate demo-v1 fictional score<br/>Value 30%; workload 25%; readiness 20%<br/>Exposure 15%; lower risk 10%"]
+        GATES["Apply eligibility rules in order<br/>Exposure 0: not supported<br/>Else risk 4 or 5: defer<br/>Else readiness 1 or 2: prepare first<br/>Else: candidate for human review"]
+        RANK["Rank eligible candidates first, then score descending<br/>Preserve input order for ties<br/>Select up to top_n eligible opportunities"]
+        WRITE["Persist ALL assessed candidates in one transaction<br/>Parameterized SQL; linked assessment and recommendation<br/>Fictional ratings, exposure, score, rank, status and batch UUID"]
+        PG[("PostgreSQL<br/>assessments and recommendations<br/>Timestamps and required human-review flag")]
+        COMMIT{"Transaction commits?"}
+        DBERR["Rollback transaction<br/>Sanitized HTTP 500 database error<br/>No successful batch response"]
+        RESPONSE["HTTP 200 JSON<br/>All ranked assessments plus eligible shortlist<br/>batch_id, demo-v1 and fictional disclosure"]
+        HUMAN["Human reviews and decides<br/>Pilot, prepare, defer or reject<br/>No autonomous operational action"]
+        INPUT --> VALID
+        VALID -->|No| BAD
+        VALID -->|Yes| PREDICT
+        MEMORY --> PREDICT
+        PREDICT -->|Success| SCORE
+        PREDICT -->|Failure| MODELERR
+        SCORE --> GATES
+        GATES --> RANK
+        RANK --> WRITE
+        WRITE --> PG
+        PG --> COMMIT
+        COMMIT -->|Yes| RESPONSE
+        COMMIT -->|No| DBERR
+        RESPONSE --> HUMAN
+    end
+
+    OOV["TF-IDF limitation: unseen words have no learned vocabulary feature<br/>Exposure is general task exposure, not ticket routing or ROI"]
+    FICTION["Business ratings are fictional demonstration assumptions<br/>They do not train the public-data model"]
+    LOGS["Basic application messages and Uvicorn access logs<br/>Startup, completion and sanitized model/database failures<br/>No centralized audit store or drift alerts verified"]
+    STATUS["Actual training: Mac<br/>Serving inference and PostgreSQL: DigitalOcean<br/>Cloud training helper not started; no automatic model promotion"]
+    OOV -.-> PREDICT
+    FICTION -.-> INPUT
+    STATUS -.-> LOAD
+    ABORT -.-> LOGS
+    BAD -.->|Access-log status| LOGS
+    MODELERR -.-> LOGS
+    DBERR -.-> LOGS
+    RESPONSE -.->|Completion and access status| LOGS
+
+    classDef train fill:#e8f0fc,stroke:#315c94,color:#172a43;
+    classDef runtime fill:#e4f4ef,stroke:#277762,color:#153b30;
+    classDef error fill:#fde9e7,stroke:#b44b44,color:#6c2924;
+    classDef artifact fill:#fff1cc,stroke:#a67c1c,color:#5d470f;
+    classDef note fill:#f3f4f6,stroke:#777,color:#333;
+    class ONET,ATLAS,JOIN,SPLIT,TRAINSET,TESTSET,FIT,EVAL train;
+    class LOAD,READY,MEMORY,INPUT,VALID,PREDICT,SCORE,GATES,RANK,WRITE,PG,COMMIT,RESPONSE,HUMAN runtime;
+    class ABORT,BAD,MODELERR,DBERR error;
+    class ART artifact;
+    class OOV,FICTION,LOGS,STATUS note;

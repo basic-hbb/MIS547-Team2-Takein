@@ -1,0 +1,51 @@
+flowchart LR
+    CALLER["Instructor / reviewer<br/>Fictional JSON only"]
+    ADMIN["Administrator<br/>SSH key login<br/>One allowed source IP; value omitted"]
+    REPO["GitHub repository<br/>Reviewed code, model and evidence<br/>No automatic deployment"]
+    FW["DigitalOcean Cloud Firewall<br/>Basic-access-control-ismailssh<br/>Inbound: TCP 80 all IPv4/IPv6; TCP 22 one admin IP<br/>Other inbound blocked<br/>Outbound: ICMP/all TCP/all UDP allowed"]
+
+    subgraph HOST["DigitalOcean: Team2-Project"]
+        INFO["NYC3; default-nyc3 VPC; 45.55.79.89<br/>Ubuntu 24.04 LTS; 2 vCPU / 4 GB / 80 GB<br/>Reported base price USD 24/month"]
+        PORT["Host TCP 80 to container 8000<br/>Public HTTP, no TLS"]
+        subgraph BRIDGE["Shared same-host Docker bridge: takein_internal"]
+            API["FastAPI / Uvicorn<br/>Validation, saved inference<br/>Separate fictional scoring"]
+            MODEL["Trusted saved TF-IDF/logistic-regression Pipeline<br/>Mac-trained; loaded once"]
+            DB[("PostgreSQL 18<br/>Service port 5432<br/>No published host port")]
+            API -->|Predict| MODEL
+            API -->|Parameterized transactional writes| DB
+        end
+        ENV["Private server .env<br/>Reported 600 root:root<br/>No credential values shown"]
+        VOL[("Declared postgres_data volume<br/>/var/lib/postgresql<br/>Recovery not tested")]
+        LOG["Application / access logs to container output<br/>Read with docker compose logs<br/>No central log store or alerts"]
+        HEALTH["GET /health: static OK<br/>Not a database readiness check"]
+        PORT --> API
+        ENV -->|Private DATABASE_URL| API
+        ENV -->|Private POSTGRES_PASSWORD| DB
+        DB --> VOL
+        API --> LOG
+        API --> HEALTH
+        INFO -.-> PORT
+    end
+
+    CALLER -->|HTTP 80| FW
+    ADMIN -->|SSH 22 from permitted IP| FW
+    FW -->|HTTP 80| PORT
+    FW -->|SSH administration| INFO
+    API -->|JSON and required human review| CALLER
+    REPO -.->|Reviewed manual deployment source| ADMIN
+
+    EVIDENCE["October 5 supplied screenshot: 5 rules / 1 Droplet<br/>Ismail identifies attached Droplet as Team2-Project<br/>Post-firewall health OK; no external blocking test claimed"]
+    LIMITS["Remaining limits<br/>Host ufw inactive; root SSH by key allowed at supplied check<br/>No TLS/auth/rate limits; root API container<br/>Five HIGH image findings and HIGH Dockerfile finding remain"]
+    NOTES["VPC and bridge name alone do not establish filtering<br/>GitHub Secrets, Vault/OpenBao and Elasticsearch not deployed<br/>No real Takein data or autonomous action"]
+    EVIDENCE -.-> FW
+    LIMITS -.-> API
+    NOTES -.-> DB
+
+    classDef service fill:#e4f4ef,stroke:#277762,color:#153b30;
+    classDef storage fill:#e8f0fc,stroke:#315c94,color:#172a43;
+    classDef note fill:#f3f4f6,stroke:#777,color:#333;
+    classDef config fill:#fff1cc,stroke:#a67c1c,color:#5d470f;
+    class API,PORT,HEALTH,FW service;
+    class MODEL,DB,VOL storage;
+    class ENV,INFO,LOG config;
+    class EVIDENCE,LIMITS,NOTES note;

@@ -1,0 +1,23 @@
+{
+  "source_urls": {
+    "onet": "https://www.onetcenter.org/dl_files/database/db_29_1_text/Task%20Statements.txt",
+    "atlas": "https://github.com/prashgarg/global-automation-atlas/raw/refs/heads/main/data_intermediate/task_country_labels_analysis.parquet"
+  },
+  "sha256": {
+    "onet": "fecdcda81a4b8a28e750a6c75ed8bf2d0a9b71186e5be37eec8dc6cef7985d1a",
+    "atlas": "c6d059cdf73796aa3a1f55e1548d1ffcbbcf8aecd6f62e81bd9f706cf201c84b",
+    "atlas_us": "d0b0315b4ebed9e6a7f8fba98f299caeed15cc6383937d2258f226082e0e21cd"
+  },
+  "country_column": "iso3",
+  "us_value": "USA",
+  "atlas_total_rows": 2330776,
+  "atlas_us_rows": 18797,
+  "atlas_us_unique_task_ids": 18797,
+  "atlas_us_conflicting_labels": 0,
+  "label_counts_including_missing": {
+    "2": 7593,
+    "1": 4885,
+    "3": 3348,
+    "0": 2971
+  }
+}
