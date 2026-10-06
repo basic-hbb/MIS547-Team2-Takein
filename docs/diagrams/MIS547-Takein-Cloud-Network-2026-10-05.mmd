@@ -1,54 +1,51 @@
 flowchart LR
-    CALLER["Instructor or reviewer<br/>Fictional JSON request only"]
-    OPERATOR["Admin: controlled administration<br/>SSH key authentication<br/>No credentials shown"]
-    REPO["GitHub project repository<br/>Reviewed code, saved artifact and evidence<br/>Manual workflow; no automatic deployment"]
+    CALLER["Instructor / reviewer<br/>Fictional JSON only"]
+    ADMIN["Administrator<br/>SSH key login<br/>One allowed source IP; value omitted"]
+    REPO["GitHub repository<br/>Reviewed code, model and evidence<br/>No automatic deployment"]
+    FW["DigitalOcean Cloud Firewall<br/>Basic-access-control-ismailssh<br/>Inbound: TCP 80 all IPv4/IPv6; TCP 22 one admin IP<br/>Other inbound blocked<br/>Outbound: ICMP/all TCP/all UDP allowed"]
 
     subgraph HOST["DigitalOcean: Team2-Project"]
-        direction TB
-        HOSTINFO["MIS547 project; NYC3; default-nyc3 VPC<br/>Primary public IP: 45.55.79.89<br/>Ubuntu 24.04 LTS x64<br/>2 vCPUs; 4 GB RAM; 80 GB disk<br/>Verified displayed base price: USD 24 per month"]
-        PORT["Published host port 80<br/>Maps to API container port 8000<br/>Public HTTP, not verified HTTPS"]
-
-        subgraph BRIDGE["Same-host Docker bridge network: takein_internal"]
-            direction LR
-            API["FastAPI and Uvicorn container<br/>Validate request; predict exposure<br/>Apply separate fictional priority rules"]
-            MODEL["Trusted model file in API image<br/>Fitted TF-IDF and logistic-regression Pipeline<br/>Loaded once at startup; Mac-trained"]
-            DB[("PostgreSQL 18 container<br/>Internal service port 5432<br/>No host-port mapping in verified service list")]
-            API -->|Load and predict| MODEL
+        INFO["NYC3; default-nyc3 VPC; 45.55.79.89<br/>Ubuntu 24.04 LTS; 2 vCPU / 4 GB / 80 GB<br/>Reported base price USD 24/month"]
+        PORT["Host TCP 80 to container 8000<br/>Public HTTP, no TLS"]
+        subgraph BRIDGE["Shared same-host Docker bridge: takein_internal"]
+            API["FastAPI / Uvicorn<br/>Validation, saved inference<br/>Separate fictional scoring"]
+            MODEL["Trusted saved TF-IDF/logistic-regression Pipeline<br/>Mac-trained; loaded once"]
+            DB[("PostgreSQL 18<br/>Service port 5432<br/>No published host port")]
+            API -->|Predict| MODEL
             API -->|Parameterized transactional writes| DB
         end
-
-        ENV["Private server .env<br/>Verified mode 600; owner root:root<br/>Runtime values omitted from code and diagram"]
-        VOLUME[("Compose-declared persistent volume: postgres_data<br/>Mount: /var/lib/postgresql<br/>Persistence is not a backup or recovery test")]
-        LOG["Application and access messages to container output<br/>Inspected using docker compose logs<br/>Health 200 and unknown-route 404 responses observed"]
-        HEALTH["GET /health returns static status<br/>Not a per-request database readiness check"]
+        ENV["Private server .env<br/>Reported 600 root:root<br/>No credential values shown"]
+        VOL[("Declared postgres_data volume<br/>/var/lib/postgresql<br/>Recovery not tested")]
+        LOG["Application / access logs to container output<br/>Read with docker compose logs<br/>No central log store or alerts"]
+        HEALTH["GET /health: static OK<br/>Not a database readiness check"]
         PORT --> API
-        ENV -->|DATABASE_URL configuration| API
-        ENV -->|POSTGRES_PASSWORD configuration| DB
-        DB -->|Compose-declared mount| VOLUME
+        ENV -->|Private DATABASE_URL| API
+        ENV -->|Private POSTGRES_PASSWORD| DB
+        DB --> VOL
         API --> LOG
         API --> HEALTH
-        HOSTINFO -.-> PORT
+        INFO -.-> PORT
     end
 
-    CALLER -->|HTTP on port 80| PORT
-    API -->|JSON response and human-review disclosure| CALLER
-    OPERATOR -->|SSH administration on port 22| HOSTINFO
-    REPO -.->|Reviewed source for manual deployment| OPERATOR
+    CALLER -->|HTTP 80| FW
+    ADMIN -->|SSH 22 from permitted IP| FW
+    FW -->|HTTP 80| PORT
+    FW -->|SSH administration| INFO
+    API -->|JSON and required human review| CALLER
+    REPO -.->|Reviewed manual deployment source| ADMIN
 
-    LIMITS["Known limits and unverified controls<br/>TLS, authentication and rate limiting not established<br/>Provider firewall and least-privilege roles need evidence<br/>No centralized logging or automatic drift/retraining system verified"]
-    SECRETNOTE["Actual secrets approach shown: private server environment file<br/>GitHub Secrets, Vault and Elasticsearch are NOT claimed deployed<br/>No secrets or private keys belong in a diagram or AI prompt"]
-    VPCNOTE["VPC membership and a bridge-network name do not prove filtering<br/>API-to-DB traffic shown here is same-host Docker networking<br/>Not a separate managed PostgreSQL cluster"]
+    EVIDENCE["October 5 supplied screenshot: 5 rules / 1 Droplet<br/>Ismail identifies attached Droplet as Team2-Project<br/>Post-firewall health OK; no external blocking test claimed"]
+    LIMITS["Remaining limits<br/>Host ufw inactive; root SSH by key allowed at supplied check<br/>No TLS/auth/rate limits; root API container<br/>Five HIGH image findings and HIGH Dockerfile finding remain"]
+    NOTES["VPC and bridge name alone do not establish filtering<br/>GitHub Secrets, Vault/OpenBao and Elasticsearch not deployed<br/>No real Takein data or autonomous action"]
+    EVIDENCE -.-> FW
     LIMITS -.-> API
-    SECRETNOTE -.-> ENV
-    VPCNOTE -.-> DB
+    NOTES -.-> DB
 
-    classDef external fill:#edf0f5,stroke:#52647b,color:#253246;
     classDef service fill:#e4f4ef,stroke:#277762,color:#153b30;
     classDef storage fill:#e8f0fc,stroke:#315c94,color:#172a43;
-    classDef config fill:#fff1cc,stroke:#a67c1c,color:#5d470f;
     classDef note fill:#f3f4f6,stroke:#777,color:#333;
-    class CALLER,OPERATOR,REPO external;
-    class PORT,API,HEALTH service;
-    class MODEL,DB,VOLUME storage;
-    class ENV,LOG,HOSTINFO config;
-    class LIMITS,SECRETNOTE,VPCNOTE note;
+    classDef config fill:#fff1cc,stroke:#a67c1c,color:#5d470f;
+    class API,PORT,HEALTH,FW service;
+    class MODEL,DB,VOL storage;
+    class ENV,INFO,LOG config;
+    class EVIDENCE,LIMITS,NOTES note;

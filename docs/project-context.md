@@ -1,69 +1,56 @@
 # MIS 547 Team 2: Canonical Project Context
 
-## October 1 publication and evidence checkpoint
+## Established decisions
 
-Verified artifact: Ismail approved the October 1 12-file batch and pushed it to `integrate-contingency-model` in commit `23cbe0b15c6b5345837c06dfc88ebf1b22c04744`. GitHub verified that head in draft PR #2, still open and unmerged; no merge or live redeployment occurred. The earlier model/API milestone remains commit a506171ddb6bae1926fbc16871d26892e11137dc. This corrects the prior pre-approval/pre-publication wording; it does not authorize further writes.
+Takein is a fictional 25-person food-delivery app. The primary use case is to identify up to three first-90-day AI-assistance opportunities. Human-reviewed support/incident triage is the leading example, not the entire system or an actual routing classifier.
 
-The subsequent README/training handoff is a separate proposed local/publication batch. Its intended paths are `training/README.md`, `training/requirements.txt`, two reviewed training scripts and seven original evidence files, plus updated READMEs and these coordinated records. Presence in a proposal is not verified publication. No new model, raw dataset, secret, deployment or retraining is introduced.
+The public model estimates general exposure; separate transparent rules use fictional workload, value, readiness and risk ratings. Those ratings do not train the model. All outputs require human review. No real Takein customer, employee, order, payment or operational data is used.
 
-## Established scenario and primary use case
+- Sources: O*NET 29.1 Task Statements and Atlas task-country labels filtered on iso3 = USA.
+- Join: O*NET Task ID to Atlas task_id, direct one-to-one join after cleaning. No separate Atlas metadata join was shown.
+- Target: exposure_level, classes 0-3.
+- Model: fitted TF-IDF plus multiclass logistic regression, saved together; no request-time refit.
+- Database: PostgreSQL only for structured serving records; raw training files remain outside it.
+- Ownership: Ismail owns the active contingency model/provenance/integration and architecture/security/deployment/report coordination. Aayushi owns the FastAPI/PostgreSQL foundation and supports integration/deployment. As of October 6, Ismail reports that Manny has supplied none of his assigned model or data artifacts. No implementation contribution from Manny is available for review or integration.
 
-Takein: AI-Readiness Prioritization for Food-Delivery Operations is the submitted project title. Takein is a fictional 25-person local food-delivery application. The POC identifies up to three practical first-90-day AI-assistance or limited-automation opportunities. Human-reviewed support-request/technical-incident triage is a leading example, not the whole product or a real ticket-routing classifier.
+Ismail approved the contingency path September 29 after reporting instructor advice. No reviewable Manny handoff had arrived as of that report. The team proceeded with Ismail's artifact rather than wait for the missing handoff. This records delivered work, not private activity.
 
-The two components remain separate: public-data task-exposure inference and clearly disclosed fictional workload/value/readiness/risk prioritization. Fictional business assumptions do not train the model. Every output requires human review. No real Takein customer, employee, order, payment, delivery or operational data is used.
+## Verified artifacts and supplied evidence
 
-## Established model, data and database
+Mac training on September 23: 18,776 joined tasks; 15,020 train and 3,756 test; accuracy 0.5950, macro F1 0.5559. Source/join audits, metrics, matrix, model card, scripts and core pins are published under training/. Their internal consistency was checked; no new training reproduction or identical-text split-overlap audit is claimed.
 
-- Sources: O*NET 29.1 Task Statements and Global Automation Atlas U.S. task-country labels, filtered on observed iso3 = USA.
-- Join: O*NET Task ID aligned to Atlas task_id, one-to-one inner join after the reviewed cleaning/deduplication. No separate Atlas task-metadata file/join was shown; do not claim it was performed.
-- Target: Atlas exposure_level, saved classes 0, 1, 2, 3; general task exposure, not layoffs, routing destinations, ROI or business success.
-- Baseline: fitted TF-IDF task-text transformer plus multiclass logistic regression, saved together. The API does not refit TF-IDF per request.
-- Serving database: PostgreSQL only; raw public training files remain outside it. Current schema stores fictional assessment text/JSONB ratings, linked model outputs/recommendations, review flags, priority scores/ranks/statuses, batch UUIDs and timestamps. Application failures are logged, but a separate persisted request/error audit store is not established by the reviewed schema.
+Serving artifact: models/takein_model_pipeline.joblib, 6,046,796 bytes. Recorded Mac SHA-256: db7a363e24b33e9c75b540ece62926ff24d998c82a90673b8cf0ba00e41cfd82. No fresh remote-binary digest is claimed. Original workspace ~/MIS547/takein; original artifact artifacts/model_pipeline.joblib. Recorded Python/scientific versions are in training/README.md.
 
-## Established contingency and ownership
+September 30 supplied local evidence: health/valid POST 200, exposure 2, required human review, blank text 422, linked SQL and zero blank assessments. October 1 supplied public /priorities and independent cloud SQL matched batch c6fb6376-4e4c-48af-b27d-d1d74b9a7d3b and scores 80.00/62.50/58.75. First two opportunities shortlisted; complaint drafting deferred. Risk 6 returned 422; no invalid-request before/after SQL count was run. Eleven offline scoring tests passed in the assistant environment and supplied Mac output, not full CI integration tests.
 
-September 29: Ismail reported instructor advice to proceed with his contingency and approved it as the primary integration path because no reviewable Manny model/data handoff had arrived as of that report. This is an evidence/schedule decision, not an inference about private work or motives.
+Published milestones: a506171 model/API integration; 23cbe0b prioritization/deployment; 20631e8 READMEs/training evidence; 379bf35 Trivy workflow. October 6: PR #2 is open, ready for review and unmerged at 379bf354b429e99ca0b29d7a378b7b1b4fdc4ac6. The approved description/readiness update was verified; no merge or deployment followed.
 
-Ismail owns the active contingency artifact, provenance/handoff and integration coordination, plus scope/methodology, architecture/security/observability/deployment and final-report coordination. Aayushi retains the merged FastAPI/PostgreSQL foundation and supports integration/deployment. Manny's separately assigned artifact may still be reviewed fairly; the critical path no longer waits on an undelivered artifact. Aayushi's foundation is credited to PR #1, merged September 25 according to the prior work log.
+## Current implementation and security
 
-## Verified training record and artifact identity
+Demo-v1 weights: value/workload/readiness/exposure/lower risk 30/25/20/15/10%. Ratings are strict integers 1-5, exposure 0-3, with linear demonstration normalization. Exposure 0 excluded; otherwise risk 4-5 deferred; otherwise readiness 1-2 prepare first; otherwise human review. Eligible first, then score descending, with input-order ties. Shortlist may be smaller or empty. /priorities requires fictional true, 1-20 candidates and top_n 1-3; /recommendations remains exposure-only.
 
-The supplied original Mac source/join/metrics records report O*NET 18,796 rows, Atlas USA 18,797, joined 18,776, unmatched IDs 20 / 21 and zero reported text/label conflicts. Stratified 80/20 row split, random state 547: 15,020 train / 3,756 test. Accuracy 0.5950479233226837, macro F1 0.5559105168328011, weighted F1 0.5810656224949322. Per-class recall is uneven; class 0 about 0.363, class 2 about 0.819.
+Current schema records task text, fictional JSONB inputs, linked model outputs/recommendations, review flags, scores/ranks/statuses, batch UUIDs and timestamps. Batch writes are parameterized and transactional. Separate persisted error/request audit tables are not implemented.
 
-October 1 source review: the three supplied Python scripts parsed successfully; trainer's obsolete multi_class argument was removed; split precedes Pipeline fit. Recalculation of confusion matrix/report/metrics/counts agrees. This is inspection/internal consistency, not an independently reproduced training run. Identical task-text overlap across train/test was not audited; mutable source URLs require recorded-hash verification. The original workspace remains ~/MIS547/takein and original artifact artifacts/model_pipeline.joblib.
+Reported DigitalOcean Team2-Project: NYC3, Ubuntu 24.04 LTS, 2 vCPU, 4 GB RAM, 80 GB disk, $24/month. App /opt/Team2-Project; Compose project team2-project; API 80:8000; PostgreSQL 18 has no host port. Shared Docker bridge, declared postgres_data volume at /var/lib/postgresql and DB healthcheck. Actual volume recovery is untested. October 1 resource output showed 3.1 GiB RAM available and API/DB usage about 120.2/32.61 MiB; this is serving headroom, not training/load evidence.
 
-Serving artifact: models/takein_model_pipeline.joblib, 6,046,796 bytes, Mac-reported SHA-256 db7a363e24b33e9c75b540ece62926ff24d998c82a90673b8cf0ba00e41cfd82. The assistant verified published presence/size earlier, not a fresh remote binary digest. Reported original environment: Python 3.13.15; pandas 3.0.6; scikit-learn 1.9.1; joblib 1.6.0; NumPy 2.5.3; scipy 1.18.1; pyarrow 25.0.1. API scientific pins remain unchanged. Dockerfile uses python:3.13-slim; exact cloud Python patch version is not recorded here.
+October 5 supplied firewall screenshot: Basic-access-control-ismailssh, five rules and one attached Droplet; Ismail identifies it as Team2-Project. Inbound TCP 80 from all IPv4/IPv6; TCP 22 from one administrator IP; other inbound blocked. Outbound ICMP/TCP/UDP allowed. Post-attachment health returned OK, with HTTP 200 reported by Ismail. No blocked-source scan or new SSH-mode validation is claimed. Host ufw was inactive and root SSH login by key allowed at the supplied check; password login was disabled. Private server .env was reported as 600 root:root.
 
-## Verified demo-v1 implementation and tests
+The original API README included an example local database password. We checked the running containers with `docker inspect` and a Python script that compared the API's `DATABASE_URL` password and the database's `POSTGRES_PASSWORD` against the example without printing either credential. Both configured passwords were different from the example. Ismail chose to leave history unchanged. This is a current-configuration check, not a historical-use audit or direct verification of PostgreSQL's stored password.
 
-Weights: value 30%, workload 25%, readiness 20%, exposure 15%, lower-risk contribution 10%. Ratings workload/value/readiness/risk are strict integers 1-5; inferred exposure is 0-3. Linear normalization and weights are disclosed demonstration choices, not a trained/calibrated business score or probability.
+October 5 Trivy reports: declared requirement targets zero findings; image five HIGH and zero CRITICAL in selected scope; Dockerfile DS-0002 HIGH for no non-root USER. Package fixes were not applied. Jobs use exit code 0, filter HIGH/CRITICAL and ignore unfixed findings. Local Bandit/pip-audit/detect-secrets evidence and limits are in the handoff. No full-history secret-scan or production-security claim.
 
-Gate precedence: exposure 0 is not shortlisted; otherwise risk 4-5 deferred; otherwise readiness 1-2 prepare first; otherwise candidate for human review. Eligible candidates rank first, then score descending, with stable input-order ties. The shortlist may contain fewer than three or none. POST /priorities requires the boolean inputs_are_fictional true, 1-20 candidates and top_n 1-3; sample is examples/priorities-example.json. Existing POST /recommendations remains exposure-only.
+## Current task and unknowns
 
-September 30 supplied local milestone: model and tables loaded; pip check passed; exposure 2; health/valid POST 200; whitespace-only POST 422; independent SQL linked assessment 1 and found zero blank assessments. Local originals backup: ~/MIS547/takein-api-backup.MBA86s.
+Current task: publish this documentation-only checkpoint after exact approval, review PR checks and obtain separate merge approval. This proposal is not yet published. No code, model, configuration, deployment or history change is authorized here.
 
-October 1 public sample: HTTP 200, demo-v1, fictional true, batch c6fb6376-4e4c-48af-b27d-d1d74b9a7d3b. Independent cloud SQL matched assessment IDs 1-3, exposure 2, scores 80.00/62.50/58.75, ratings and required human review. First two were shortlisted; complaint drafting was defer_high_risk. Risk 6 returned 422. The assistant ran 11 offline rule tests successfully; Ismail's Mac publication command later ran that suite and returned OK. This is not CI or exhaustive integration/load/recovery/security coverage. No invalid-request before/after row-count test was performed. The assistant did not independently run cloud POST/SQL; browser fetch attempts failed.
+Ismail reports the instructor invitation pending and instructor DigitalOcean access available; accepted GitHub collaborator access is not verified. Aayushi's report paragraph and final report assembly remain open. Public HTTP lacks verified TLS/auth/rate limits. Central logging/alerts, least-privilege container/runtime roles and tested backups/recovery remain open. GitHub Secrets, Vault/OpenBao and Elasticsearch are not deployed.
 
-## Verified serving arrangement and open controls
+Training/preparation remain Mac-based. The isolated cloud helper was not started; cloud training is not completed or verified waived. No scheduled retraining or automatic deployment exists. Proposed future maintenance: review source/quality changes, train a separate candidate, compare evaluation and approve promotion. No new model or cadence decision is made here.
 
-Reported DigitalOcean host: 45.55.79.89; app /opt/Team2-Project; Compose project team2-project; operator SQL used service db. Reviewed configuration publishes API 80:8000, not PostgreSQL; postgres:18, DB healthcheck, postgres_data volume at /var/lib/postgresql and shared bridge network. The network name is not evidence of isolated networking. Exact provider resource ID/region/size/image/firewall and mounted-volume runtime proof still need independent evidence.
+Course fact, separate from project decisions: uploaded schedule places final project October 11, 2026, 11:59 PM Arizona time; survey October 10. Recheck the live assignment for later changes.
 
-October 1 supplied host snapshot: 2 available CPUs; RAM 3.8 GiB total, 3.1 GiB available; filesystem 77 GB total, 73 GB available. Running team2-project-api-1 used about 120.2 MiB, team2-project-db-1 about 32.61 MiB. These are a point-in-time serving snapshot, not measured training capacity/duration or future availability.
+## Boundary and change control
 
-The isolated cloud-training helper was proposed with safeguards and initially approved conditionally, but Ismail explicitly reported it was not started. Current deadline-focused priority is reviewed handoff/report work, not running that helper. Cloud training remains unperformed/deferred, not completed or confirmed waived. No isolated job cleanup, new cloud model or model promotion is needed. A future run/promotion requires renewed confirmation of intent/resources and appropriate evidence/records.
+No layoff prediction, ROI guarantee or autonomous refunds/order/payment/account changes, dispatch, delivery-time/fraud decisions, restaurant changes or unreviewed messages. A person decides whether to pilot, prepare, defer or reject.
 
-Private local DATABASE_URL is in api/.env; root .env.example is a server Compose password placeholder, not a local API dotenv template. Shared ignore rules include .venv/. Do not commit/print real secrets, .env, private SSH material, virtual environments or unnecessary raw data. Selected-file review is not a secret-history/container scan.
-
-The public demo uses HTTP. TLS/authentication/rate limiting/provider firewall/least-privilege users and roles, central observability, scans and recovery evidence are not established as complete. /health is a static route, not a per-request DB probe. No automatic GitHub Actions deployment, Terraform or external registry is established by this workflow. Do not present optional services as deployed.
-
-## Current task, course boundary and safety
-
-Current task: finalize the coordinated README/training/evidence handoff, correct publication/test wording, then complete diagrams, security/logging/cost evidence, instructor access and the final report. Publication/PR edits/readiness/merge/runtime changes require separate approval. Keep the live model and existing local/cloud data/configuration unchanged unless a specific approved diagnostic/change requires otherwise.
-
-The older local container mis547-team2-postgres, volume mis547-team2-postgres-data and 127.0.0.1:5433 binding are development resources, separate from cloud serving. Local API 127.0.0.1:8000, private api/.env and .venv must not be overwritten/recreated blindly.
-
-Course facts are separate: uploaded schedule groups Final Course Project with October 11, 2026 at 11:59 PM Arizona time; Student Course Survey is October 10. Verify any later live-assignment change. Course expects DigitalOcean resources, training/retraining explanation and a callable sample endpoint. Ismail's reported instructor awareness/contingency advice is not an inspected cloud-training exemption. No scheduled retraining/cadence is implemented; maintenance discussion must label any proposed policy as such.
-
-System boundary: no real Takein data, layoffs/guaranteed ROI, autonomous refunds/order changes/dispatch/delivery-time calculation/fraud/account or payment/restaurant changes, or unreviewed customer messages. A human decides whether to pilot, prepare, defer, route or reject.
-
-Read this file, decision log and tracker before project advice. Established decisions, verified artifacts, proposals and unknowns must be distinguished. Approved scope/model/data/target/database/architecture/boundary/ownership changes require synchronized context/log and tracker for status/ownership. Show complete contents and obtain explicit approval before GitHub writes; keep readable Project copies aligned after publication. This handoff proposal is not already published and does not authorize merge/redeployment.
+Read this file, docs/decision-log.md and docs/project-tracker.md before project advice. Label Established decision, Verified artifact, Proposal and Unknown. Approved scope/model/data/target/database/architecture/boundary/ownership changes must update context and decision log, plus tracker for status/ownership. Show complete proposed contents and obtain approval before each GitHub write; merge/runtime changes need separate approval. Preserve private .env/.venv, keys, local/cloud data and the serving artifact. Keep Project-file copies aligned after approved publication.

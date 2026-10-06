@@ -1,59 +1,56 @@
 # Takein model/API handoff and evidence
 
-## Publication and authorship
+## Publication and identity
 
-October 1: Ismail approved and pushed the 12-file implementation/deployment/status batch to integrate-contingency-model in `23cbe0b15c6b5345837c06dfc88ebf1b22c04744`. GitHub confirmed that head; draft PR #2 remains open/unmerged. Earlier model/API milestone a506171 remains historical. This replaces the stale pending-publication wording, not the prior test history. The subsequent README/training/evidence handoff is proposed separately and not presumed published.
+October 6 checked head: 379bf354b429e99ca0b29d7a378b7b1b4fdc4ac6 on integrate-contingency-model. PR #2 is ready for review and unmerged. This replacement is proposed, not yet published. Milestones: a506171 model/API; 23cbe0b prioritization/deployment; 20631e8 READMEs/training/evidence; 379bf35 Trivy workflow. No new model or deployment accompanies this documentation.
 
-Ismail Saifudin: contingency training/artifact/provenance and integration. Aayushi Pandey: merged FastAPI/PostgreSQL foundation, PR #1, and support. Manny's separately assigned work may be reviewed; no private progress/motives inferred. AI assistance supported code drafts/debugging/docs; user-run results remain attributed to Ismail, not assistant/cloud/CI execution.
+Aayushi built the API/PostgreSQL foundation, credited to PR #1. Ismail trained the active model and coordinated integration, deployment and reported tests. As of October 6, Ismail reports that Manny has supplied none of his assigned model or data artifacts. No implementation contribution from Manny is available for review or integration. Perplexity supported research/documentation; Claude Sonnet 5.5 and GPT-6.1 Sol through Perplexity helped Ismail code/debug. Supplied terminal results belong to Ismail, not an assistant-run cloud test.
 
-## Model identity and training history
+Serving model: models/takein_model_pipeline.joblib, 6,046,796 bytes; recorded Mac SHA-256 db7a363e24b33e9c75b540ece62926ff24d998c82a90673b8cf0ba00e41cfd82. No fresh remote digest claimed. Original Mac workspace ~/MIS547/takein; original artifact artifacts/model_pipeline.joblib. Core versions/source hashes are retained in training/README.md and training/evidence/.
 
-Existing serving path models/takein_model_pipeline.joblib; 6,046,796 bytes; Mac SHA-256 db7a363e24b33e9c75b540ece62926ff24d998c82a90673b8cf0ba00e41cfd82; fitted TF-IDF/logistic-regression Pipeline, classes 0-3. Original artifact artifacts/model_pipeline.joblib in ~/MIS547/takein; repository ~/MIS547/MIS547-Team2-Takein. API originals backup ~/MIS547/takein-api-backup.MBA86s; October 1 document backup /Users/ismail/MIS547/takein-docs-before-oct1-l3dc7t2k.
+Mac run: O*NET 18,796 rows, Atlas USA 18,797; join 18,776, unmatched IDs 20/21. Stratified 80/20 split, seed 547: 15,020/3,756. Accuracy 0.5950479233226837, macro F1 0.5559105168328011, weighted F1 0.5810656224949322. Confusion matrix/report/counts agree by recalculation, not new training. Identical-text train/test overlap unverified; Atlas URL mutable. Direct task-ID join, no separate metadata step shown.
 
-Reported Mac environment: Python 3.13.15; pandas 3.0.6; scikit-learn 1.9.1; joblib 1.6.0; NumPy 2.5.3; scipy 1.18.1; pyarrow 25.0.1. Earlier installed API versions reported FastAPI 0.142.2, Uvicorn 0.54.0, Pydantic 2.13.5, psycopg2-binary 2.9.13, python-dotenv 1.2.3; pip check passed. These are historical reported versions, not independently remeasured current cloud versions. The Dockerfile uses python:3.13-slim.
+## Dated tests
 
-The original Mac run directly joined O*NET 29.1 Task Statements and Atlas task-country labels after iso3 = USA filter; no separate Atlas task-metadata file/join shown. O*NET 18,796 rows; Atlas USA 18,797; join 18,776; unmatched 20 / 21; zero reported conflicts. Stratified 80/20 row split, seed 547: 15,020 / 3,756. Accuracy 0.5950479233226837, macro F1 0.5559105168328011, weighted F1 0.5810656224949322. Matrix/counts/metrics agree by assistant recalculation of supplied files; no new training fit was executed. Identical task-text overlap across split was not audited and source URL mutability requires hash checks.
+September 30 local: startup loaded model/tables, pip check passed, health/valid recommendation 200, exposure 2, human review required, blank text 422. Independent SQL linked assessment 1 and found zero blank assessments. Development container mis547-team2-postgres, volume mis547-team2-postgres-data, host 127.0.0.1:5433; private api/.env and separate .venv. Do not recreate blindly.
 
-The reviewed original scripts and small audit/evaluation records are proposed under training/ with exact paths listed in training/README.md. The already published API adapter remains unchanged; it is not redundantly copied. No raw dataset/new binary in this batch. Existing source/run history also remains in Project file takein-local-backup-model-record.md.
+October 1, 21:11:31 UTC public /priorities: HTTP 200, demo-v1, fictional true, batch c6fb6376-4e4c-48af-b27d-d1d74b9a7d3b. Independent cloud SQL matched:
 
-## September 30 local smoke-test history
+| Assessment/rank | Opportunity | Exposure | Score | Status |
+|---|---|---|---|---|
+| 1 | Support-request triage assistance | 2 | 80.00 | candidate_for_human_review |
+| 2 | Weekly incident summaries | 2 | 62.50 | candidate_for_human_review |
+| 3 | Complaint-response drafting | 2 | 58.75 | defer_high_risk |
 
-Local PostgreSQL container mis547-team2-postgres, image postgres:18, persistent volume mis547-team2-postgres-data, host 127.0.0.1:5433 -> container 5432; role/database takein. Local API 127.0.0.1:8000; private DATABASE_URL in api/.env; separate .venv. These development resources must not be blindly recreated or confused with cloud serving.
+All required review; first two shortlisted; stored ratings/disclosure matched. Risk 6 returned 422 at 21:13:21 UTC. No separate invalid-request before/after SQL count. Eleven offline rule tests passed in the assistant environment and Ismail's Mac output. Not exhaustive API/load/security/recovery/CI tests. October 5 after firewall attachment: browser showed status OK; HTTP 200 reported by Ismail.
 
-Startup loaded the saved pipeline and initialized tables. Health returned 200. Fictional task 'Classify and route incoming technical support requests to the correct human team.' returned 200, trained_model, exposure 2 and required human review. Legacy response explains general public exposure and does not calculate business priority/routing categories. Whitespace-only task returned 422 with 'task_text must contain non-whitespace text.' Independent SQL linked assessment 1 to that task/result; blank assessment count was 0. This was supplied Mac terminal evidence, not CI or a cloud run.
+## Serving and network evidence
 
-Successful root command was `python -m uvicorn api.main:app --host 127.0.0.1 --port 8000` in the configured environment. A fresh reviewer should follow api/README.md; root .env.example now configures server Compose password, not local API DATABASE_URL. Preserve existing private config; never share it or load untrusted joblib files.
+App /opt/Team2-Project; Compose project team2-project. API 80:8000; postgres:18, no host DB port; shared bridge; declared postgres_data volume at /var/lib/postgresql and DB healthcheck. Volume recovery not tested. Reported provider resource: Team2-Project, NYC3, Ubuntu 24.04 LTS, 2 vCPU/4 GB/80 GB, $24/month. October 1 snapshot: 3.8 GiB RAM, 3.1 GiB available, 73 GB disk available, API about 120.2 MiB and DB 32.61 MiB. This is serving headroom, not training duration/memory or load evidence.
 
-## October 1 public prioritization and SQL
+October 5 supplied screenshot: Basic-access-control-ismailssh, five rules, one attached Droplet; Ismail identifies Team2-Project. Inbound TCP 80 all IPv4/IPv6, TCP 22 one administrator IP; other inbound blocked. Outbound ICMP/all TCP/all UDP allowed. No blocked-source network test claimed. Supplied host checks showed ufw inactive, root SSH by key allowed, password/keyboard-interactive SSH disabled. Server .env 600 root:root.
 
-POST /priorities combines saved public exposure inference with separate demo-v1 fictional ratings. Value/workload/readiness/exposure/lower-risk weights 30/25/20/15/10%; linear demonstration normalization only. Strict rating integers 1-5, exposure 0-3, fictional boolean true, 1-20 candidates, top_n 1-3. Exposure 0 excluded; otherwise risk 4-5 deferred; otherwise readiness 1-2 prepare first; otherwise candidate review. All outputs require human review; eligible-first score-descending ranking with input-order ties; shortlist can be smaller/empty. Legacy /recommendations stays exposure-only.
+The original API README included an example local database password. We checked the running containers with `docker inspect` and a Python script that compared the API's `DATABASE_URL` password and the database's `POSTGRES_PASSWORD` against the example without printing either credential. Both configured passwords were different from the example. This checks current environment values, not direct stored-password authentication or historical usage. Ismail chose not to rewrite history. Old examples remain in history and the older main README until merge.
 
-At 21:11:31 UTC October 1, Ismail's outside-host POST returned 200, demo-v1, fictional true and batch c6fb6376-4e4c-48af-b27d-d1d74b9a7d3b. Independent cloud SQL matched:
+## October 5 scans and limits
 
-| Assessment | Rank | Opportunity | Exposure | Score | Status | Human review |
-|---|---|---|---|---|---|---|
-| 1 | 1 | Support-request triage assistance | 2 | 80.00 | candidate_for_human_review | true |
-| 2 | 2 | Weekly incident summaries | 2 | 62.50 | candidate_for_human_review | true |
-| 3 | 3 | Complaint-response drafting | 2 | 58.75 | defer_high_risk | true |
+| Scan | Reported result | Limit |
+|---|---|---|
+| Local Bandit | 636 lines; one MEDIUM B310 in downloader | Fixed HTTPS inputs; not a serving exploit assessment |
+| Local pip-audit | Zero known vulnerabilities in 32 resolved packages | Resolved requirements need not match October 1 deployed image |
+| Local detect-secrets | Seven hex high-entropy flags | Locations consistent with published digests; no proof of complete secret absence |
+| Local history pattern search | 14 reachable commits; no private-key/AWS/GitHub-token matches; seven password-URL matches | Original example in api/README.md; not a comprehensive history scan |
+| Trivy filesystem | Requirements targets zero; Dockerfile 19/20 checks passed, DS-0002 HIGH | No non-root USER; no listed secret findings is not a clean-history guarantee |
+| Trivy image | Five HIGH, zero CRITICAL in selected scope | October 5 CI image, not October 1 deployed image; exploitability not assessed |
 
-SQL also stored all three fictional ratings, demo-v1 and inputs_are_fictional true. Shortlist contained only 1 and 2. At 21:13:21 UTC, risk 6 returned 422 with location body/candidates/0/risk, message 'Input should be less than or equal to 5'. No separate invalid-request before/after row-count test was run. Outside-host health 200 was recorded in the preceding supplied work log.
+Image findings: libpcre2-8-0 CVE-2026-103111, installed 10.46-1~deb13u2, fixed 10.46-1~deb13u3; msgpack GHSA-6v7p-g79w-8964, 1.1.2 to 1.2.1; setuptools CVE-2025-47273, 70.3.0 to 78.1.1; urllib3 CVE-2026-97687 and CVE-2026-97689, 2.7.0 to 2.8.0. The three Python packages are not declared requirements; origin is not shown by the supplied report. Findings were retained as recommended fixes, not remediated.
 
-Eleven offline scoring-rule tests passed in the assistant environment. Ismail's Mac publication command also ran the suite and returned OK before committing/pushing 23cbe0b. These are not exhaustive HTTP/model/DB/load/security/recovery tests or CI evidence. The assistant did not independently run cloud POST/SQL; browser retrieval failed. Future runtime availability must be checked rather than inferred from a dated result.
+Workflow .github/workflows/security-scan.yml: pushes to working branch/main, PRs to main and manual dispatch; read-only contents permission. Filesystem scans dependencies/secrets/misconfiguration; image job builds without publishing, then scans. Reports upload as artifacts. Both filter HIGH/CRITICAL, ignore unfixed findings and use exit code 0. Four October 5 check runs were completed with success at the October 6 review; this is scanner completion, not clean findings or an application test.
 
-## Cloud arrangement and resource snapshot
+## Limits and handoff
 
-Reported DigitalOcean host 45.55.79.89; operator SSH SQL used app /opt/Team2-Project, Compose project team2-project, service db. Reviewed API port 80:8000, PostgreSQL no published host port, postgres:18, declared postgres_data volume/DB healthcheck/shared bridge. The network name alone is not isolated networking proof. Exact provider ID/region/size/image/firewall/runtime mount evidence remains to be captured separately.
+Application/Uvicorn messages go to container output, inspected through docker compose logs. October 2 access evidence showed health 200 and unknown-route probes answered 404. No compromise conclusion follows. /health is static. No central logs/retention/alerts, verified TLS/auth/rate limits, non-root container, separate migration role or tested backup recovery. Vault/OpenBao, GitHub Secrets deployment and Elasticsearch are not implemented.
 
-October 1 supplied snapshot: 2 CPUs, total RAM 3.8 GiB, 3.1 GiB available; root filesystem 77 GB total, 73 GB available. API team2-project-api-1 about 120.2 MiB/0.21% CPU; DB team2-project-db-1 about 32.61 MiB/0% CPU. This is observed serving headroom, not cloud-training measurements or price evidence.
+Model remains Mac-trained and DigitalOcean-served; cloud helper never started. No cloud-training waiver, scheduled retraining or automatic promotion claimed. Future candidate training/promotion requires separate approval. Root/API/training READMEs provide sample, private setup and optional isolated reproduction. Successful calls save new batches; do not reuse historical IDs as fresh evidence.
 
-The guarded cloud-training helper was conditionally approved but Ismail explicitly reported not starting it. It remains unrun/deferred while handoff/report work is prioritized; no cloud model/training result/cleanup or promotion occurred. Current model remains Mac-trained, DigitalOcean-served; no instructor cloud-training waiver was inspected.
-
-## Reviewer handoff and safety
-
-Root README provides a clone-free complete public sample and checked-out sample command. api/README.md provides accurate local setup/contracts/tests and returned-UUID SQL verification. training/README.md provides actual preprocessing/dependencies/hashes/original metrics and optional separate-workspace reproduction, not live retraining. Do not replace the live artifact or restart services merely to read these docs. Every successful demo call persists a new fictional batch; do not assume later IDs remain 1-3.
-
-The public demonstration uses HTTP: no real/sensitive Takein data. Parameterized transactions, validation, human review and sanitized basic messages exist, but no complete TLS/auth/rate-limit/firewall/least-privilege/central-observability/recovery/scan evidence is established. Static health is not a database readiness probe. Real .env/.venv/private SSH material/raw data/private personnel notes must never be committed. Selected-file review is not comprehensive secret-history/container scanning.
-
-Final report/diagrams, threat model/controls, logs/scans/monitoring, cost comparison, instructor collaborator access, retraining discussion and citations remain pending. Course expects DigitalOcean resources and training explanation; actual Mac training must be disclosed. Uploaded schedule groups final project October 11 at 11:59 PM AZ; survey October 10; recheck a later live assignment change separately. No final-grade/completion guarantee.
-
-No GitHub write/PR edit/readiness/merge/live deployment/model or scope change is authorized just by this document. Complete proposals and explicit approval are required; synchronize canonical context/log/tracker and readable Project copies after approved publication. Preserve existing artifacts and configuration.
+Pending: approved documentation publication, PR review/merge approval, verified accepted instructor GitHub access and final report with Aayushi's addition. No runtime/history/code change authorized by this document. Never publish private .env, keys, virtual environments, unnecessary raw data or private personnel notes.
