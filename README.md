@@ -76,4 +76,4 @@ Aayushi Pandey built the FastAPI/PostgreSQL foundation. Ismail Saifudin owns the
 
 We used Perplexity for research and pulling documentation. Claude Sonnet 5.5 and GPT-6.1 Sol, accessed through Perplexity, helped Ismail write and debug code. Ismail reviewed the work and executed the reported tests.
 
-Further GitHub writes, merges, runtime changes and model promotion require separate approval. Preserve existing local/cloud data, private configuration and the serving artifact.
+Further runtime changes and model promotion require separate approval. Preserve existing local/cloud data, private configuration and the serving artifact.
