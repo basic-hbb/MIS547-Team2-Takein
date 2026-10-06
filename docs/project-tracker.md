@@ -2,7 +2,7 @@
 
 ## October 6 checkpoint
 
-Verified artifact: PR #2 is open, ready for review and unmerged at 379bf354b429e99ca0b29d7a378b7b1b4fdc4ac6. Seven commits, 32 changed files before this proposed documentation commit. This file is a Proposal until approved publication is verified.
+Verified artifact: documentation checkpoint 6bc256aaaf15fb769893687b2357bf475b500158 is published. PR #2 is merged and closed at 432b70eaa0a67535cb83119a7f66bed4e92abcf2. Eight branch commits were preserved; the PR changed 32 files overall. The implementation is on main. No live redeployment, retraining or Git-history rewrite occurred.
 
 Established decision: fictional 25-person Takein; public exposure plus separate fictional prioritization; O*NET 29.1/Atlas USA task-ID join; exposure_level; TF-IDF/logistic regression; PostgreSQL; human review. No real Takein data or autonomous action.
 
@@ -14,7 +14,7 @@ Established decision: fictional 25-person Takein; public exposure plus separate 
 | Ismail with Aayushi support | Cloud serving | Team2-Project; public API and internal PostgreSQL; current health evidence October 5 | Final near-submission availability check; persistence/recovery not exhaustively tested |
 | Ismail | Security/scans | Trivy workflow published and completed; firewall screenshot supplied; masked example-password check different | Findings documented, not fixed; no history rewrite |
 | Ismail | Logs/resources/cost | Container logs, reported Droplet $24/month and resource snapshot | Keep limitations; no central alerts or measured cloud training |
-| Ismail | Documentation/PR | PR ready for review October 6; proposed README/canonical/handoff/network replacements | Review full content, approve publication, verify checks, obtain separate merge approval |
+| Ismail | Documentation/PR | Seven-file checkpoint published at 6bc256a; PR #2 merged into main at 432b70e; pre-merge checks completed successfully | Use main and merged status in the final report; further changes need separate approval |
 | Ismail | Instructor access | Pending GitHub invitation reported; accepted collaborator absent at latest check; DO access separately reported | Verify accepted GitHub access |
 | Ismail with contributions | Final report | Short draft exists; password and AI wording agreed | Add Aayushi's paragraph when supplied; finalize wording/layout/references; submit |
 | Ismail | Cloud training/retraining | Mac-trained; isolated helper never started, no waiver verified | Disclose actual location; no new run or calendar cadence proposed |

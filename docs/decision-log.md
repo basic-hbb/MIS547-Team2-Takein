@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Verified October 6: PR #2 is ready for review and unmerged at 379bf354b429e99ca0b29d7a378b7b1b4fdc4ac6. Its approved description was updated. This documentation replacement remains a Proposal until its exact publication is approved and verified.
+Verified October 6: the seven-file documentation checkpoint was published at 6bc256aaaf15fb769893687b2357bf475b500158. PR #2 was then merged and closed at 21:44:29 UTC in 432b70eaa0a67535cb83119a7f66bed4e92abcf2, preserving the eight branch commits. The reviewed implementation is on main. No deployment or Git-history rewrite accompanied these actions.
 
 ## Historical decisions and milestones
 
@@ -29,18 +29,21 @@ Verified October 6: PR #2 is ready for review and unmerged at 379bf354b429e99ca0
 | 2026-10-01 | Serving resource snapshot | Verified supplied output; not training duration/memory or price evidence |
 | 2026-10-01 | Isolated cloud-training helper not started | Supplied user report; cloud training deferred, not waived |
 | 2026-10-02 | Training/evidence and current READMEs published at 20631e8 | Verified repository artifact; corrects earlier pending-publication wording |
-| 2026-10-05 | Process/network diagrams published | Verified artifacts; proposed network replacement below records later firewall evidence |
+| 2026-10-05 | Process/network diagrams published | Verified artifacts; October 6 documentation checkpoint records later firewall evidence |
 | 2026-10-05 | Trivy workflow published at 379bf35; scan reports supplied | Verified artifacts; non-blocking jobs, five HIGH image findings and HIGH DS-0002 remain open |
 | 2026-10-05 | Attach provider firewall; health check successful | Ismail's supplied screenshot/report; public HTTP, single-IP SSH, other inbound blocked; no external blocking test |
 | 2026-10-05 | Masked current-container password comparison | Supplied output: API and DB values differ from old README example; no stored-DB-password or historical-use audit |
 | 2026-10-05 | Retain scan findings as recommended fixes, leave Git history unchanged | Approved by Ismail; no image remediation, rotation or rewrite performed |
 | 2026-10-05 | Correct AI assistance disclosure | User-specified Claude Sonnet 5.5 and GPT-6.1 Sol through Perplexity for coding; Perplexity for research/documentation |
-| 2026-10-06 | Update PR description and mark ready for review | Approved and verified; still unmerged, unchanged branch head |
+| 2026-10-06 | Update PR description and mark ready for review | Approved and verified at that milestone; later merged below |
 | 2026-10-06 | Record Manny's undelivered assigned artifacts | Ismail reports no assigned model/data artifacts supplied and no implementation contribution available for review or integration; not a claim about private activity |
+| 2026-10-06 | Publish seven reviewed documentation replacements | Approved and verified at 6bc256aaaf15fb769893687b2357bf475b500158; documentation only |
+| 2026-10-06 | Verify scans on documentation commit | Four Trivy check runs completed successfully; non-blocking scans, not proof of clean findings |
+| 2026-10-06 | Merge PR #2 into main | Separately approved and verified at 432b70eaa0a67535cb83119a7f66bed4e92abcf2; PR closed, eight commits preserved; no deployment or history rewrite |
 
 ## Remaining work and proposals
 
-Documentation checkpoint publication and merge require separate exact approval. Final report/Aayushi's paragraph and accepted instructor GitHub access remain open. Ismail reports the invitation pending and instructor DigitalOcean access separately.
+Documentation checkpoint publication and PR #2 merge are complete. Final report/Aayushi's paragraph, accepted instructor GitHub access and a near-submission endpoint check remain open. Ismail reports the invitation pending and instructor DigitalOcean access separately. Further GitHub or runtime changes require their own exact approval.
 
 No scenario, source, target, model family, serving database, ownership or human-review boundary change. Mac-trained, DigitalOcean-served; no new model, cloud training, automatic deployment or scheduled retraining. Proposed future maintenance is event/quality review followed by a separate candidate and approved promotion.
 

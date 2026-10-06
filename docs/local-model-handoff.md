@@ -2,7 +2,7 @@
 
 ## Publication and identity
 
-October 6 checked head: 379bf354b429e99ca0b29d7a378b7b1b4fdc4ac6 on integrate-contingency-model. PR #2 is ready for review and unmerged. This replacement is proposed, not yet published. Milestones: a506171 model/API; 23cbe0b prioritization/deployment; 20631e8 READMEs/training/evidence; 379bf35 Trivy workflow. No new model or deployment accompanies this documentation.
+Verified October 6: the seven-file documentation checkpoint was published at 6bc256aaaf15fb769893687b2357bf475b500158 on integrate-contingency-model. PR #2 was merged and closed at 21:44:29 UTC in 432b70eaa0a67535cb83119a7f66bed4e92abcf2. The eight branch commits were preserved and main contains the reviewed implementation. Milestones: a506171 model/API; 23cbe0b prioritization/deployment; 20631e8 READMEs/training/evidence; 379bf35 Trivy workflow; 6bc256a documentation checkpoint. No live deployment, new model or Git-history rewrite accompanied publication or merge.
 
 Aayushi built the API/PostgreSQL foundation, credited to PR #1. Ismail trained the active model and coordinated integration, deployment and reported tests. As of October 6, Ismail reports that Manny has supplied none of his assigned model or data artifacts. No implementation contribution from Manny is available for review or integration. Perplexity supported research/documentation; Claude Sonnet 5.5 and GPT-6.1 Sol through Perplexity helped Ismail code/debug. Supplied terminal results belong to Ismail, not an assistant-run cloud test.
 
@@ -30,7 +30,7 @@ App /opt/Team2-Project; Compose project team2-project. API 80:8000; postgres:18,
 
 October 5 supplied screenshot: Basic-access-control-ismailssh, five rules, one attached Droplet; Ismail identifies Team2-Project. Inbound TCP 80 all IPv4/IPv6, TCP 22 one administrator IP; other inbound blocked. Outbound ICMP/all TCP/all UDP allowed. No blocked-source network test claimed. Supplied host checks showed ufw inactive, root SSH by key allowed, password/keyboard-interactive SSH disabled. Server .env 600 root:root.
 
-The original API README included an example local database password. We checked the running containers with `docker inspect` and a Python script that compared the API's `DATABASE_URL` password and the database's `POSTGRES_PASSWORD` against the example without printing either credential. Both configured passwords were different from the example. This checks current environment values, not direct stored-password authentication or historical usage. Ismail chose not to rewrite history. Old examples remain in history and the older main README until merge.
+The original API README included an example local database password. We checked the running containers with `docker inspect` and a Python script that compared the API's `DATABASE_URL` password and the database's `POSTGRES_PASSWORD` against the example without printing either credential. Both configured passwords were different from the example. This checks current environment values, not direct stored-password authentication or historical usage. Ismail chose not to rewrite history. Old examples remain in history, not in the current API README on main.
 
 ## October 5 scans and limits
 
@@ -45,7 +45,7 @@ The original API README included an example local database password. We checked 
 
 Image findings: libpcre2-8-0 CVE-2026-103111, installed 10.46-1~deb13u2, fixed 10.46-1~deb13u3; msgpack GHSA-6v7p-g79w-8964, 1.1.2 to 1.2.1; setuptools CVE-2025-47273, 70.3.0 to 78.1.1; urllib3 CVE-2026-97687 and CVE-2026-97689, 2.7.0 to 2.8.0. The three Python packages are not declared requirements; origin is not shown by the supplied report. Findings were retained as recommended fixes, not remediated.
 
-Workflow .github/workflows/security-scan.yml: pushes to working branch/main, PRs to main and manual dispatch; read-only contents permission. Filesystem scans dependencies/secrets/misconfiguration; image job builds without publishing, then scans. Reports upload as artifacts. Both filter HIGH/CRITICAL, ignore unfixed findings and use exit code 0. Four October 5 check runs were completed with success at the October 6 review; this is scanner completion, not clean findings or an application test.
+Workflow .github/workflows/security-scan.yml: pushes to working branch/main, PRs to main and manual dispatch; read-only contents permission. Filesystem scans dependencies/secrets/misconfiguration; image job builds without publishing, then scans. Reports upload as artifacts. Both filter HIGH/CRITICAL, ignore unfixed findings and use exit code 0. Four October 5 check runs were completed with success at the October 6 review; this is scanner completion, not clean findings or an application test. Four jobs for the 6bc256a documentation commit also completed successfully before merge. No new scan-report contents were assessed for those runs; the findings listed above are from the supplied October 5 reports.
 
 ## Limits and handoff
 
@@ -53,4 +53,4 @@ Application/Uvicorn messages go to container output, inspected through docker co
 
 Model remains Mac-trained and DigitalOcean-served; cloud helper never started. No cloud-training waiver, scheduled retraining or automatic promotion claimed. Future candidate training/promotion requires separate approval. Root/API/training READMEs provide sample, private setup and optional isolated reproduction. Successful calls save new batches; do not reuse historical IDs as fresh evidence.
 
-Pending: approved documentation publication, PR review/merge approval, verified accepted instructor GitHub access and final report with Aayushi's addition. No runtime/history/code change authorized by this document. Never publish private .env, keys, virtual environments, unnecessary raw data or private personnel notes.
+Documentation checkpoint publication and PR #2 merge are complete. Remaining: verified accepted instructor GitHub access, final report with Aayushi's addition and a near-submission endpoint check. No additional runtime/history/code change is authorized by this document. Never publish private .env, keys, virtual environments, unnecessary raw data or private personnel notes.

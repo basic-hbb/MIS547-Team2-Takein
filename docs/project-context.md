@@ -23,7 +23,7 @@ Serving artifact: models/takein_model_pipeline.joblib, 6,046,796 bytes. Recorded
 
 September 30 supplied local evidence: health/valid POST 200, exposure 2, required human review, blank text 422, linked SQL and zero blank assessments. October 1 supplied public /priorities and independent cloud SQL matched batch c6fb6376-4e4c-48af-b27d-d1d74b9a7d3b and scores 80.00/62.50/58.75. First two opportunities shortlisted; complaint drafting deferred. Risk 6 returned 422; no invalid-request before/after SQL count was run. Eleven offline scoring tests passed in the assistant environment and supplied Mac output, not full CI integration tests.
 
-Published milestones: a506171 model/API integration; 23cbe0b prioritization/deployment; 20631e8 READMEs/training evidence; 379bf35 Trivy workflow. October 6: PR #2 is open, ready for review and unmerged at 379bf354b429e99ca0b29d7a378b7b1b4fdc4ac6. The approved description/readiness update was verified; no merge or deployment followed.
+Published milestones: a506171 model/API integration; 23cbe0b prioritization/deployment; 20631e8 READMEs/training evidence; 379bf35 Trivy workflow; 6bc256a approved seven-file documentation checkpoint. PR #2 was marked ready for review on October 6, then merged and closed at 21:44:29 UTC in merge commit 432b70eaa0a67535cb83119a7f66bed4e92abcf2. The eight branch commits were preserved and the implementation is now on main. The documentation publication and merge were separately approved and verified. No live deployment, retraining, model replacement or Git-history rewrite followed.
 
 ## Current implementation and security
 
@@ -37,11 +37,11 @@ October 5 supplied firewall screenshot: Basic-access-control-ismailssh, five rul
 
 The original API README included an example local database password. We checked the running containers with `docker inspect` and a Python script that compared the API's `DATABASE_URL` password and the database's `POSTGRES_PASSWORD` against the example without printing either credential. Both configured passwords were different from the example. Ismail chose to leave history unchanged. This is a current-configuration check, not a historical-use audit or direct verification of PostgreSQL's stored password.
 
-October 5 Trivy reports: declared requirement targets zero findings; image five HIGH and zero CRITICAL in selected scope; Dockerfile DS-0002 HIGH for no non-root USER. Package fixes were not applied. Jobs use exit code 0, filter HIGH/CRITICAL and ignore unfixed findings. Local Bandit/pip-audit/detect-secrets evidence and limits are in the handoff. No full-history secret-scan or production-security claim.
+October 5 Trivy reports: declared requirement targets zero findings; image five HIGH and zero CRITICAL in selected scope; Dockerfile DS-0002 HIGH for no non-root USER. Package fixes were not applied. Jobs use exit code 0, filter HIGH/CRITICAL and ignore unfixed findings. Local Bandit/pip-audit/detect-secrets evidence and limits are in the handoff. No full-history secret-scan or production-security claim. Four Trivy jobs for 6bc256a completed successfully on October 6 before the merge; this confirms scanner completion, not clean findings or full application testing.
 
 ## Current task and unknowns
 
-Current task: publish this documentation-only checkpoint after exact approval, review PR checks and obtain separate merge approval. This proposal is not yet published. No code, model, configuration, deployment or history change is authorized here.
+Current task: finish the final report with Aayushi's addition when supplied, record main as the deliverable branch, verify accepted instructor GitHub access and perform a near-submission endpoint check. Documentation checkpoint publication and PR #2 merge are complete. Further writes or runtime changes require separate approval.
 
 Ismail reports the instructor invitation pending and instructor DigitalOcean access available; accepted GitHub collaborator access is not verified. Aayushi's report paragraph and final report assembly remain open. Public HTTP lacks verified TLS/auth/rate limits. Central logging/alerts, least-privilege container/runtime roles and tested backups/recovery remain open. GitHub Secrets, Vault/OpenBao and Elasticsearch are not deployed.
 

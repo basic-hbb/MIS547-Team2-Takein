@@ -4,7 +4,7 @@ MIS 547 Team 2 proof of concept for a fictional 25-person food-delivery app. It 
 
 ## Status
 
-As of October 6, 2026, the implementation is on `integrate-contingency-model`. [PR #2](https://github.com/basic-hbb/MIS547-Team2-Takein/pull/2) is open, ready for review and not merged. Its checked head is `379bf354b429e99ca0b29d7a378b7b1b4fdc4ac6`. Use that branch until a merge is verified.
+As of October 6, 2026, the implementation is on `main`. [PR #2](https://github.com/basic-hbb/MIS547-Team2-Takein/pull/2) was merged and closed at 21:44:29 UTC in merge commit `432b70eaa0a67535cb83119a7f66bed4e92abcf2`, preserving the eight branch commits. The documentation checkpoint was published in `6bc256aaaf15fb769893687b2357bf475b500158`. Use `main` for the reviewed implementation. No live redeployment or Git-history rewrite accompanied the merge.
 
 Ismail prepared the data and trained the model on his Mac. FastAPI inference and PostgreSQL run on DigitalOcean. Cloud training was not performed; no instructor waiver is claimed. Final report assembly and Aayushi's report addition remain open. Ismail reports a pending instructor GitHub invitation; accepted access is not yet verified. Instructor DigitalOcean access is separately reported by Ismail.
 
@@ -64,7 +64,7 @@ The supplied Mac evaluation reports 18,776 joined rows, accuracy 0.5950 and macr
 
 Ismail supplied October 5 cloud-firewall evidence: public TCP 80, TCP 22 from one administrator IP and other inbound blocked. PostgreSQL has no published host port. The server `.env` was reported as mode 600, root-owned. Do not share real configuration, resolved Compose output or private keys.
 
-The original API README included an example local database password. We checked the running containers with `docker inspect` and a Python script that compared the API's `DATABASE_URL` password and the database's `POSTGRES_PASSWORD` against the example without printing either credential. Both configured passwords were different from the example. Git history was not rewritten; the example remains in old commits and, before this PR is merged, the older `main` README.
+The original API README included an example local database password. We checked the running containers with `docker inspect` and a Python script that compared the API's `DATABASE_URL` password and the database's `POSTGRES_PASSWORD` against the example without printing either credential. Both configured passwords were different from the example. Git history was not rewritten; the example remains in old commits, not in the current API README on `main`.
 
 October 5 Trivy reports show five HIGH image findings, zero CRITICAL findings in the selected scan scope and one HIGH Dockerfile finding for no non-root USER. Fixed package versions are available but were not applied. Trivy jobs report HIGH/CRITICAL findings with available fixes and use exit code 0, so successful CI is not proof of a clean image. Local Bandit found one MEDIUM downloader issue; pip-audit found zero known vulnerabilities in the resolved requirements. See the handoff record for scan limits.
 
