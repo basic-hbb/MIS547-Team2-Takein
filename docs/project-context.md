@@ -25,6 +25,8 @@ September 30 supplied local evidence: health/valid POST 200, exposure 2, require
 
 Published milestones: a506171 model/API integration; 23cbe0b prioritization/deployment; 20631e8 READMEs/training evidence; 379bf35 Trivy workflow; 6bc256a approved seven-file documentation checkpoint. PR #2 was marked ready for review on October 6, then merged and closed at 21:44:29 UTC in merge commit 432b70eaa0a67535cb83119a7f66bed4e92abcf2. The eight branch commits were preserved and the implementation is now on main. The documentation publication and merge were separately approved and verified. No live deployment, retraining, model replacement or Git-history rewrite followed.
 
+Verified team-supplied artifacts, October 7: Aayushi provided two API/PostgreSQL contribution drafts. Edited option 2 is recorded in docs/aayushi-api-contribution-2026-10-07.md; Ismail reports her agreement to the edits. It describes her original local PostgreSQL 16/Homebrew foundation and two original endpoints. Later saved-model integration, /priorities and added priority schema fields remain credited to Ismail. This does not change ownership or establish a new cloud test. Her paragraph is ready for report inclusion; final report assembly is not yet complete.
+
 ## Current implementation and security
 
 Demo-v1 weights: value/workload/readiness/exposure/lower risk 30/25/20/15/10%. Ratings are strict integers 1-5, exposure 0-3, with linear demonstration normalization. Exposure 0 excluded; otherwise risk 4-5 deferred; otherwise readiness 1-2 prepare first; otherwise human review. Eligible first, then score descending, with input-order ties. Shortlist may be smaller or empty. /priorities requires fictional true, 1-20 candidates and top_n 1-3; /recommendations remains exposure-only.
@@ -41,9 +43,9 @@ October 5 Trivy reports: declared requirement targets zero findings; image five 
 
 ## Current task and unknowns
 
-Current task: finish the final report with Aayushi's addition when supplied, record main as the deliverable branch, verify accepted instructor GitHub access and perform a near-submission endpoint check. Documentation checkpoint publication and PR #2 merge are complete. Further writes or runtime changes require separate approval.
+Current task: incorporate Aayushi's edited contribution into the final report, record main as the deliverable branch, verify accepted instructor GitHub access and perform a near-submission endpoint check. Documentation checkpoint publication and PR #2 merge are complete. Further writes or runtime changes require separate approval.
 
-Ismail reports the instructor invitation pending and instructor DigitalOcean access available; accepted GitHub collaborator access is not verified. Aayushi's report paragraph and final report assembly remain open. Public HTTP lacks verified TLS/auth/rate limits. Central logging/alerts, least-privilege container/runtime roles and tested backups/recovery remain open. GitHub Secrets, Vault/OpenBao and Elasticsearch are not deployed.
+Ismail reports the instructor invitation pending and instructor DigitalOcean access available; accepted GitHub collaborator access is not verified. Aayushi's contribution has been supplied and edited; final report assembly remains open. Public HTTP lacks verified TLS/auth/rate limits. Central logging/alerts, least-privilege container/runtime roles and tested backups/recovery remain open. GitHub Secrets, Vault/OpenBao and Elasticsearch are not deployed.
 
 Training/preparation remain Mac-based. The isolated cloud helper was not started; cloud training is not completed or verified waived. No scheduled retraining or automatic deployment exists. Proposed future maintenance: review source/quality changes, train a separate candidate, compare evaluation and approve promotion. No new model or cadence decision is made here.
 

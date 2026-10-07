@@ -40,10 +40,11 @@ Verified October 6: the seven-file documentation checkpoint was published at 6bc
 | 2026-10-06 | Publish seven reviewed documentation replacements | Approved and verified at 6bc256aaaf15fb769893687b2357bf475b500158; documentation only |
 | 2026-10-06 | Verify scans on documentation commit | Four Trivy check runs completed successfully; non-blocking scans, not proof of clean findings |
 | 2026-10-06 | Merge PR #2 into main | Separately approved and verified at 432b70eaa0a67535cb83119a7f66bed4e92abcf2; PR closed, eight commits preserved; no deployment or history rewrite |
+| 2026-10-07 | Receive and edit Aayushi's report contribution | Two team-supplied writeups reviewed; edited option 2 recorded in docs/aayushi-api-contribution-2026-10-07.md. Ismail reports Aayushi's agreement to edits. Original local foundation credited to her; later model/prioritization integration credited to Ismail. Report assembly remains open. |
 
 ## Remaining work and proposals
 
-Documentation checkpoint publication and PR #2 merge are complete. Final report/Aayushi's paragraph, accepted instructor GitHub access and a near-submission endpoint check remain open. Ismail reports the invitation pending and instructor DigitalOcean access separately. Further GitHub or runtime changes require their own exact approval.
+Documentation checkpoint publication and PR #2 merge are complete. Aayushi's edited contribution is ready for report inclusion. Final report assembly, accepted instructor GitHub access and a near-submission endpoint check remain open. Ismail reports the invitation pending and instructor DigitalOcean access separately. Further GitHub or runtime changes require their own exact approval.
 
 No scenario, source, target, model family, serving database, ownership or human-review boundary change. Mac-trained, DigitalOcean-served; no new model, cloud training, automatic deployment or scheduled retraining. Proposed future maintenance is event/quality review followed by a separate candidate and approved promotion.
 

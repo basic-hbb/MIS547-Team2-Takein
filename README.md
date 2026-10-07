@@ -6,7 +6,7 @@ MIS 547 Team 2 proof of concept for a fictional 25-person food-delivery app. It 
 
 As of October 6, 2026, the implementation is on `main`. [PR #2](https://github.com/basic-hbb/MIS547-Team2-Takein/pull/2) was merged and closed at 21:44:29 UTC in merge commit `432b70eaa0a67535cb83119a7f66bed4e92abcf2`, preserving the eight branch commits. The documentation checkpoint was published in `6bc256aaaf15fb769893687b2357bf475b500158`. Use `main` for the reviewed implementation. No live redeployment or Git-history rewrite accompanied the merge.
 
-Ismail prepared the data and trained the model on his Mac. FastAPI inference and PostgreSQL run on DigitalOcean. Cloud training was not performed; no instructor waiver is claimed. Final report assembly and Aayushi's report addition remain open. Ismail reports a pending instructor GitHub invitation; accepted access is not yet verified. Instructor DigitalOcean access is separately reported by Ismail.
+Ismail prepared the data and trained the model on his Mac. FastAPI inference and PostgreSQL run on DigitalOcean. Cloud training was not performed; no instructor waiver is claimed. Aayushi supplied two contribution drafts on October 7; her edited option 2 is in `docs/aayushi-api-contribution-2026-10-07.md`, ready for inclusion in the final report. Ismail reports that she agreed to the edits. Final report assembly remains open. Ismail reports a pending instructor GitHub invitation; accepted access is not yet verified. Instructor DigitalOcean access is separately reported by Ismail.
 
 ## Try the endpoint
 
@@ -49,6 +49,7 @@ Separate `demo-v1` rules use fictional value, workload, readiness and risk ratin
 | `training/` | Reviewed scripts, core dependency pins and original source/evaluation records |
 | `docs/project-context.md`, `docs/decision-log.md`, `docs/project-tracker.md` | Canonical context, decisions and status |
 | `docs/local-model-handoff.md` | Dated test evidence and model identity |
+| `docs/aayushi-api-contribution-2026-10-07.md` | Edited account of Aayushi's original local API/PostgreSQL foundation |
 | `docs/diagrams/` | Process and cloud-network Mermaid diagrams |
 | `.github/workflows/security-scan.yml` | Non-blocking Trivy filesystem and built-image scans |
 
